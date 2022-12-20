@@ -8,6 +8,7 @@ from UiMain.anotherFunction import returnToMain
 
 class Ui_MainWindow(object):
 
+
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(1154, 675)
