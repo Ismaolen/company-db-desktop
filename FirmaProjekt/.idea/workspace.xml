@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/manage_company" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/UiFiles/tmp.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/UserMainWindow.py" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectId" id="2HhCMhCx77eIPCsHgKtUW42og81" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/ismai/OneDrive - Hochschule für Technik und Wirtschaft Berlin/Desktop/Semester4/2_Datenbanken/SQL_Projekt&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.externalTools&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mariadb&quot;
+    ]
+  }
+}</component>
+  <component name="PyCoverageOptionsProvider">
+    <option name="myUseBundledCoveragePy" value="true" />
+  </component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UiMain" />
+      <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt" />
+      <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\toDo" />
+      <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UiFiles\selectDataUiFiles" />
+      <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UiFiles\addDataUiFiles" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="UserMainWindow" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+      <module name="FirmaProjekt" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/UiFiles" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UserMainWindow.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="" />
+      <created>1668727882380</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1668727882380</updated>
+      <workItem from="1668727885191" duration="2554000" />
+      <workItem from="1669048252023" duration="4596000" />
+      <workItem from="1669052908112" duration="54818000" />
+      <workItem from="1669149859124" duration="46000" />
+      <workItem from="1669149962471" duration="4067000" />
+      <workItem from="1669190519456" duration="12000" />
+      <workItem from="1669325545472" duration="93000" />
+      <workItem from="1669637676822" duration="44000" />
+      <workItem from="1671313487450" duration="14748000" />
+      <workItem from="1671375656178" duration="13768000" />
+      <workItem from="1671405315965" duration="16166000" />
+      <workItem from="1671425277284" duration="3247000" />
+      <workItem from="1671428601341" duration="463000" />
+      <workItem from="1671429281294" duration="4158000" />
+      <workItem from="1671462733584" duration="38339000" />
+      <workItem from="1671557674317" duration="13964000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/UiFiles/tmp.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/UiFiles/tmp.py</url>
+          <line>115</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/pythonProject2$untitled.coverage" NAME="untitled Coverage Results" MODIFIED="1669052865707" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/pythonProject2$main.coverage" NAME="main Coverage Results" MODIFIED="1669049270669" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/pythonProject2$test.coverage" NAME="test Coverage Results" MODIFIED="1669051868068" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$secondWindow.coverage" NAME="secondWindow Coverage Results" MODIFIED="1671433046473" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UiFiles" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$main.coverage" NAME="main Coverage Results" MODIFIED="1671375953396" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$UserMainWindow.coverage" NAME="UserMainWindow Coverage Results" MODIFIED="1671571690427" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UiFiles" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$addEmployee.coverage" NAME="addEmployee Coverage Results" MODIFIED="1671569969319" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/addDataPyFiles" />
+    <SUITE FILE_PATH="coverage/pythonProject2$file.coverage" NAME="file Coverage Results" MODIFIED="1669052565807" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$MainWindow.coverage" NAME="MainWindow Coverage Results" MODIFIED="1669149868089" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$addData.coverage" NAME="addData Coverage Results" MODIFIED="1671570896812" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UiMain" />
+    <SUITE FILE_PATH="coverage/pythonProject2$mn2.coverage" NAME="MainWindow Coverage Results" MODIFIED="1669064252317" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

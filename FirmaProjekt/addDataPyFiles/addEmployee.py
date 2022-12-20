@@ -1,0 +1,345 @@
+# Buttons in the first Button:
+
+from PyQt6.QtWidgets import QLayout, QVBoxLayout, QTableView, QHeaderView, QMessageBox as massegeBox
+from PyQt6 import QtCore, QtGui, QtWidgets
+
+from UiMain.anotherFunction import returnToMain
+from UserMainWindow import costomAddData
+
+
+class addEmployee(object):
+    def setupUi(self, MainWindow):
+        MainWindow.setObjectName("MainWindow")
+        MainWindow.resize(1086, 578)
+        MainWindow.setStyleSheet("background:rgba(0,0,0,0.8);\n"
+                                 "border-radius:15px;\n"
+                                 "QLineEdit\n"
+                                 "{\n"
+                                 "    background:transparent;\n"
+                                 "    border:none;\n"
+                                 "color:white;\n"
+                                 "    border-bottom:1px solid #717072;\n"
+                                 "font-size:24px;\n"
+                                 "}")
+        self.centralwidget = QtWidgets.QWidget(MainWindow)
+        self.centralwidget.setObjectName("centralwidget")
+        self.horizontalLayout = QtWidgets.QHBoxLayout(self.centralwidget)
+        self.horizontalLayout.setObjectName("horizontalLayout")
+        self.verticalLayout_2 = QtWidgets.QVBoxLayout()
+        self.verticalLayout_2.setContentsMargins(-1, 0, 0, 0)
+        self.verticalLayout_2.setSpacing(6)
+        self.verticalLayout_2.setObjectName("verticalLayout_2")
+        self.label = QtWidgets.QLabel(self.centralwidget)
+        self.label.setStyleSheet("font: 800 22pt \"Cantarell\";\n"
+                                 "color:#ffffff;\n"
+                                 "background:transparent;")
+        self.label.setObjectName("label")
+        self.verticalLayout_2.addWidget(self.label, 0, QtCore.Qt.AlignmentFlag.AlignHCenter)
+        self.gridLayout_2 = QtWidgets.QGridLayout()
+        self.gridLayout_2.setObjectName("gridLayout_2")
+        self.adress = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.adress.sizePolicy().hasHeightForWidth())
+        self.adress.setSizePolicy(sizePolicy)
+        self.adress.setMinimumSize(QtCore.QSize(350, 30))
+        self.adress.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.adress.setStyleSheet("QLineEdit\n"
+                                  "{\n"
+                                  "    background:transparent;\n"
+                                  "    border:none;\n"
+                                  "color:white;\n"
+                                  "    border-bottom:1px solid #717072;\n"
+                                  "font-size:24px;\n"
+                                  "}")
+        self.adress.setText("")
+        self.adress.setObjectName("adress")
+        self.gridLayout_2.addWidget(self.adress, 2, 1, 1, 1)
+        self.horizontalLayout_4 = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_4.setObjectName("horizontalLayout_4")
+        self.addData_2 = QtWidgets.QPushButton(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.addData_2.sizePolicy().hasHeightForWidth())
+        self.addData_2.setSizePolicy(sizePolicy)
+        self.addData_2.setMinimumSize(QtCore.QSize(150, 50))
+        self.addData_2.setMaximumSize(QtCore.QSize(250, 55))
+        self.addData_2.setStyleSheet("QPushButton\n"
+                                     "{\n"
+                                     "    background:#5e61ff;\n"
+                                     "    border-radius: 50px;\n"
+                                     "}\n"
+                                     "QPushButton\n"
+                                     "{\n"
+                                     "color:white;\n"
+                                     "border-radius:15px;\n"
+                                     "font: 800 14pt\n"
+                                     "}\n"
+                                     "QPushButton:hover\n"
+                                     "{\n"
+                                     "color:#333;\n"
+                                     "border-radius:15px;\n"
+                                     "background: #49ebff;\n"
+                                     "}\n"
+                                     "")
+        self.addData_2.setObjectName("addData_2")
+        self.horizontalLayout_4.addWidget(self.addData_2)
+        self.gridLayout_2.addLayout(self.horizontalLayout_4, 7, 1, 1, 1)
+        self.minit = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.minit.sizePolicy().hasHeightForWidth())
+        self.minit.setSizePolicy(sizePolicy)
+        self.minit.setMinimumSize(QtCore.QSize(350, 30))
+        self.minit.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.minit.setStyleSheet("QLineEdit\n"
+                                 "{\n"
+                                 "    background:transparent;\n"
+                                 "    border:none;\n"
+                                 "color:white;\n"
+                                 "    border-bottom:1px solid #717072;\n"
+                                 "font-size:24px;\n"
+                                 "}")
+        self.minit.setObjectName("minit")
+        self.gridLayout_2.addWidget(self.minit, 4, 0, 1, 1)
+        self.ssn = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.ssn.sizePolicy().hasHeightForWidth())
+        self.ssn.setSizePolicy(sizePolicy)
+        self.ssn.setMinimumSize(QtCore.QSize(350, 30))
+        self.ssn.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.ssn.setStyleSheet("QLineEdit\n"
+                               "{\n"
+                               "    background:transparent;\n"
+                               "    border:none;\n"
+                               "color:white;\n"
+                               "    border-bottom:1px solid #717072;\n"
+                               "font-size:24px;\n"
+                               "}")
+        self.ssn.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
+        self.ssn.setObjectName("ssn")
+        self.gridLayout_2.addWidget(self.ssn, 6, 0, 1, 1)
+        self.sex = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.sex.sizePolicy().hasHeightForWidth())
+        self.sex.setSizePolicy(sizePolicy)
+        self.sex.setMinimumSize(QtCore.QSize(350, 30))
+        self.sex.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.sex.setStyleSheet("QLineEdit\n"
+                               "{\n"
+                               "    background:transparent;\n"
+                               "    border:none;\n"
+                               "color:white;\n"
+                               "    border-bottom:1px solid #717072;\n"
+                               "font-size:24px;\n"
+                               "}")
+        self.sex.setObjectName("sex")
+        self.gridLayout_2.addWidget(self.sex, 5, 1, 1, 1)
+        self.salary = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.salary.sizePolicy().hasHeightForWidth())
+        self.salary.setSizePolicy(sizePolicy)
+        self.salary.setMinimumSize(QtCore.QSize(350, 30))
+        self.salary.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.salary.setStyleSheet("QLineEdit\n"
+                                  "{\n"
+                                  "    background:transparent;\n"
+                                  "    border:none;\n"
+                                  "color:white;\n"
+                                  "    border-bottom:1px solid #717072;\n"
+                                  "font-size:24px;\n"
+                                  "}")
+        self.salary.setObjectName("salary")
+        self.gridLayout_2.addWidget(self.salary, 4, 1, 1, 1)
+        self.superSsn = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.superSsn.sizePolicy().hasHeightForWidth())
+        self.superSsn.setSizePolicy(sizePolicy)
+        self.superSsn.setMinimumSize(QtCore.QSize(350, 30))
+        self.superSsn.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.superSsn.setStyleSheet("QLineEdit\n"
+                                    "{\n"
+                                    "    background:transparent;\n"
+                                    "    border:none;\n"
+                                    "color:white;\n"
+                                    "    border-bottom:1px solid #717072;\n"
+                                    "font-size:24px;\n"
+                                    "}")
+        self.superSsn.setObjectName("superSsn")
+        self.gridLayout_2.addWidget(self.superSsn, 6, 1, 1, 1)
+        self.firstName = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.firstName.sizePolicy().hasHeightForWidth())
+        self.firstName.setSizePolicy(sizePolicy)
+        self.firstName.setMinimumSize(QtCore.QSize(350, 30))
+        self.firstName.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.firstName.setStyleSheet("QLineEdit\n"
+                                     "{\n"
+                                     "    background:transparent;\n"
+                                     "    border:none;\n"
+                                     "color:white;\n"
+                                     "    border-bottom:1px solid #717072;\n"
+                                     "font-size:24px;\n"
+                                     "}")
+        self.firstName.setText("")
+        self.firstName.setObjectName("firstName")
+        self.gridLayout_2.addWidget(self.firstName, 1, 0, 1, 1)
+        self.dno = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.dno.sizePolicy().hasHeightForWidth())
+        self.dno.setSizePolicy(sizePolicy)
+        self.dno.setMinimumSize(QtCore.QSize(350, 30))
+        self.dno.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.dno.setStyleSheet("QLineEdit\n"
+                               "{\n"
+                               "    background:transparent;\n"
+                               "    border:none;\n"
+                               "color:white;\n"
+                               "    border-bottom:1px solid #717072;\n"
+                               "font-size:24px;\n"
+                               "}")
+        self.dno.setText("")
+        self.dno.setObjectName("dno")
+        self.gridLayout_2.addWidget(self.dno, 5, 0, 1, 1)
+        self.horizontalLayout_5 = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_5.setObjectName("horizontalLayout_5")
+        self.cancelButton_2 = QtWidgets.QPushButton(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.cancelButton_2.sizePolicy().hasHeightForWidth())
+        self.cancelButton_2.setSizePolicy(sizePolicy)
+        self.cancelButton_2.setMinimumSize(QtCore.QSize(150, 50))
+        self.cancelButton_2.setMaximumSize(QtCore.QSize(250, 55))
+        self.cancelButton_2.setStyleSheet("QPushButton\n"
+                                          "{\n"
+                                          "    background:red;\n"
+                                          "    border-radius: 60px;\n"
+                                          "}\n"
+                                          "QPushButton\n"
+                                          "{\n"
+                                          "color:white;\n"
+                                          "border-radius:15px;\n"
+                                          "font: 800 14pt\n"
+                                          "}\n"
+                                          "QPushButton:hover\n"
+                                          "{\n"
+                                          "color:#333;\n"
+                                          "border-radius:15px;\n"
+                                          "background: #49ebff;\n"
+                                          "}\n"
+                                          "")
+        self.cancelButton_2.setObjectName("cancelButton_2")
+        self.horizontalLayout_5.addWidget(self.cancelButton_2)
+        self.gridLayout_2.addLayout(self.horizontalLayout_5, 7, 0, 1, 1)
+        self.lastName = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.lastName.sizePolicy().hasHeightForWidth())
+        self.lastName.setSizePolicy(sizePolicy)
+        self.lastName.setMinimumSize(QtCore.QSize(350, 30))
+        self.lastName.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.lastName.setStyleSheet("QLineEdit\n"
+                                    "{\n"
+                                    "    background:transparent;\n"
+                                    "    border:none;\n"
+                                    "color:white;\n"
+                                    "    border-bottom:1px solid #717072;\n"
+                                    "font-size:24px;\n"
+                                    "}")
+        self.lastName.setObjectName("lastName")
+        self.gridLayout_2.addWidget(self.lastName, 1, 1, 1, 1)
+        self.birthday = QtWidgets.QLineEdit(self.centralwidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.birthday.sizePolicy().hasHeightForWidth())
+        self.birthday.setSizePolicy(sizePolicy)
+        self.birthday.setMinimumSize(QtCore.QSize(350, 30))
+        self.birthday.setMaximumSize(QtCore.QSize(16777215, 65))
+        self.birthday.setStyleSheet("QLineEdit\n"
+                                    "{\n"
+                                    "    background:transparent;\n"
+                                    "    border:none;\n"
+                                    "color:white;\n"
+                                    "    border-bottom:1px solid #717072;\n"
+                                    "font-size:24px;\n"
+                                    "}")
+        self.birthday.setText("")
+        self.birthday.setObjectName("birthday")
+        self.gridLayout_2.addWidget(self.birthday, 2, 0, 1, 1)
+        self.verticalLayout_2.addLayout(self.gridLayout_2)
+        self.horizontalLayout.addLayout(self.verticalLayout_2)
+        MainWindow.setCentralWidget(self.centralwidget)
+        self.menubar = QtWidgets.QMenuBar(MainWindow)
+        self.menubar.setGeometry(QtCore.QRect(0, 0, 1086, 21))
+        self.menubar.setObjectName("menubar")
+        MainWindow.setMenuBar(self.menubar)
+        self.statusbar = QtWidgets.QStatusBar(MainWindow)
+        self.statusbar.setObjectName("statusbar")
+        MainWindow.setStatusBar(self.statusbar)
+        self.retranslateUi(MainWindow)
+        QtCore.QMetaObject.connectSlotsByName(MainWindow)
+
+    def retranslateUi(self, MainWindow):
+        _translate = QtCore.QCoreApplication.translate
+        MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
+        self.label.setText(_translate("MainWindow", "Please fill in all fields to add a new employee"))
+        self.adress.setPlaceholderText(_translate("MainWindow", "Adress"))
+        self.addData_2.setText(_translate("MainWindow", "Add data"))
+        self.minit.setPlaceholderText(_translate("MainWindow", "Minit"))
+        self.ssn.setPlaceholderText(_translate("MainWindow", "SSN"))
+        self.sex.setPlaceholderText(_translate("MainWindow", "Sex"))
+        self.salary.setPlaceholderText(_translate("MainWindow", "Salary"))
+        self.superSsn.setPlaceholderText(_translate("MainWindow", "Super SSN"))
+        self.firstName.setPlaceholderText(_translate("MainWindow", "First name"))
+        self.dno.setPlaceholderText(_translate("MainWindow", "DNO"))
+        self.cancelButton_2.setText(_translate("MainWindow", "cancel"))
+        self.lastName.setPlaceholderText(_translate("MainWindow", "Last name"))
+        self.birthday.setPlaceholderText(_translate("MainWindow", "Birthdate"))
+
+        self.isClicked()
+        self.gridLayout_2.setAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
+        self.gridLayout_2.setSpacing(40)
+
+    # define a constructor
+    def __init__(self, HauptMainWindow):
+        self.HauptMainWindow = HauptMainWindow
+
+    '''
+    def retranslateUi(self, MainWindow):
+        # to ovverride a funktion with out to write a funktion complete again
+        super().retranslateUi(MainWindow)
+
+    '''
+
+    def isClicked(self):
+        self.cancelButton_2.clicked.connect(lambda: returnToMain(self, costomAddData(), self.HauptMainWindow))
