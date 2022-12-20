@@ -2,7 +2,10 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 from UiMain.anotherFunction import returnToMain
 from addDataPyFiles.addDepartment import addDepartment
+from addDataPyFiles.addDepartmentLocation import addDepartmentLocation
 from addDataPyFiles.addEmployee import addEmployee
+from addDataPyFiles.addProjekt import addProjekt
+from addDataPyFiles.addWorks_on import addWorks_on
 
 
 class addData(object):
@@ -340,8 +343,8 @@ class addData(object):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
         self.addEmployee.clicked.connect(lambda: returnToMain(self, addEmployee(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         self.addDepartment.clicked.connect(lambda: returnToMain(self, addDepartment(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        #self.addDepartmentLocation.clicked.connect(lambda: returnToMain(self, costomaddDepartmentLocation(), HauptMainWindow))
-        #self.addProject.clicked.connect(lambda: returnToMain(self, costomAddProjekt(), HauptMainWindow))
-        #self.addWorks_on.clicked.connect(lambda: returnToMain(self, costomAddWorks_on(), HauptMainWindow))
+        self.addDepartmentLocation.clicked.connect(lambda: returnToMain(self, addDepartmentLocation(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
+        self.addProject.clicked.connect(lambda: returnToMain(self, addProjekt(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
+        self.addWorks_on.clicked.connect(lambda: returnToMain(self, addWorks_on(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
 
 

@@ -1,6 +1,9 @@
 from PyQt6.QtWidgets import QLayout, QVBoxLayout, QTableView, QHeaderView, QMessageBox as massegeBox
 from PyQt6 import QtCore, QtGui, QtWidgets
 
+from UiMain.anotherFunction import returnToMain
+
+
 class addProjekt(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
@@ -188,4 +191,12 @@ class addProjekt(object):
         self.cancelButton.setText(_translate("MainWindow", "cancel"))
         self.connectButton.setText(_translate("MainWindow", "add data"))
         self.projektNumber.setPlaceholderText(_translate("MainWindow", "Project number"))
+        self.isClicked()
+
+    def __init__(self, HauptMainWindow, Ui_MainWindow):
+        self.HauptMainWindow = HauptMainWindow
+        self.Ui_MainWindow = Ui_MainWindow
+
+    def isClicked(self):
+        self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
 
