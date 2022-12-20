@@ -1,6 +1,4 @@
-
-from PyQt6.QtWidgets import QLayout, QVBoxLayout, QTableView, QHeaderView, QMessageBox as massegeBox
-from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtCore, QtWidgets
 
 from UiMain.anotherFunction import returnToMain
 
@@ -179,3 +177,17 @@ class addWorks_on(object):
 
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+
+
+
+
+
+'''
+class costomAddWorks_on(addWorks_on):
+    def retranslateUi(self, MainWindow):
+        super().retranslateUi(MainWindow)
+        self.isClicked()
+
+    def isClicked(self):
+        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
+'''

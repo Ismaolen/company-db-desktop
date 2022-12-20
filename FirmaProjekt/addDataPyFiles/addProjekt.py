@@ -1,6 +1,4 @@
-from PyQt6.QtWidgets import QLayout, QVBoxLayout, QTableView, QHeaderView, QMessageBox as massegeBox
-from PyQt6 import QtCore, QtGui, QtWidgets
-
+from PyQt6 import QtCore, QtWidgets
 from UiMain.anotherFunction import returnToMain
 
 

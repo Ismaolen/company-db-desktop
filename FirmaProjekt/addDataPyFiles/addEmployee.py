@@ -344,3 +344,18 @@ class addEmployee(object):
 
     def isClicked(self):
         self.cancelButton_2.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+
+
+
+'''
+class customaddEmployee(addEmployee):
+    def retranslateUi(self, MainWindow):
+        # to ovverride a funktion with out to write a funktion complete again
+        super().retranslateUi(MainWindow)
+        self.isClicked()
+        self.gridLayout_2.setAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
+        self.gridLayout_2.setSpacing(40)
+
+    def isClicked(self):
+        self.cancelButton_2.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
+'''

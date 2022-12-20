@@ -1,5 +1,4 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
-
 from UiMain.MainSelectData import selectData
 from UiMain.addData import addData
 from UiMain.anotherFunction import returnToMain
@@ -245,161 +244,11 @@ class Ui_MainWindow(object):
         self.exitProgramm.clicked.connect(app.exit)  # to exit programm
 
 
-'''
-class costomUi_MainWindow(Ui_MainWindow):
-
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        # we have to call this funktion in Class
-        self.addData.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))  # in work
-        #self.selectData.clicked.connect(lambda: returnToMain(self, costomSelectData(), HauptMainWindow))  # in work
-        # self.removeData.clicked.connect(self.openMainWindowInMainWindow)  # TODO
-        self.exitProgramm.clicked.connect(app.exit)  # to exit programm
-'''
-
-'''
-        self.sub_window = QtWidgets.QMainWindow()
-        self.ui = addData()
-        self.ui.setupUi(self.sub_window)
-        MainWindow.centralWidget().setVisible(False)
-        MainWindow.setCentralWidget(self.sub_window)
-        # MainWindow.show()
-        self.sub_window.show()
-        self.sub_window.show()
-        # to open MainWindow out of MainWindow
-
-        def openMainWindowOutOfMainWindow(self):
-            self.sub_window = QtWidgets.QMainWindow()
-            self.ui = OtherMainWindow()
-            # self.ui.setupUi(self.sub_window, MainWindow)
-            self.ui.setupUi(self.sub_window)
-            MainWindow.hide()
-            self.sub_window.show()
-
-        def openQWidgetInMainWindow(self):
-            self.sub_window = QtWidgets.QWidget()
-            self.ui = Ui_Form()
-            self.ui.setupUi(self.sub_window)
-            MainWindow.centralWidget().setVisible(False)
-            MainWindow.setCentralWidget(self.sub_window)
-            self.sub_window.show()
-
-        def openQWidgetOutOfMainWindow(self):
-            self.sub_window = QtWidgets.QWidget()
-            self.ui = Ui_Form()
-            self.ui.setupUi(self.sub_window)
-            MainWindow.hide()
-            self.sub_window.show()
-
-        def openMainWindowOutOfMainWindow(self):
-            self.sub_window = QtWidgets.QMainWindow()
-            self.ui = OtherMainWindow()
-            # self.ui.setupUi(self.sub_window, MainWindow)
-            self.ui.setupUi(self.sub_window)
-            MainWindow.hide()
-            self.sub_window.show()
-'''
-
-'''
-# first Button: Add new data
-class costomAddData(addData):
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomUi_MainWindow(), HauptMainWindow))
-        self.addEmployee.clicked.connect(lambda: returnToMain(self, addEmployee(HauptMainWindow), HauptMainWindow))
-        self.addDepartment.clicked.connect(lambda: returnToMain(self, costomAddDepartment(), HauptMainWindow))
-        self.addDepartmentLocation.clicked.connect(lambda: returnToMain(self, costomaddDepartmentLocation(), HauptMainWindow))
-        self.addProject.clicked.connect(lambda: returnToMain(self, costomAddProjekt(), HauptMainWindow))
-        self.addWorks_on.clicked.connect(lambda: returnToMain(self, costomAddWorks_on(), HauptMainWindow))
-
-
-class customaddEmployee(addEmployee):
-    def retranslateUi(self, MainWindow):
-        # to ovverride a funktion with out to write a funktion complete again
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-        self.gridLayout_2.setAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.gridLayout_2.setSpacing(40)
-
-    def isClicked(self):
-        self.cancelButton_2.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
-
-
-class costomAddDepartment(addDepartment):
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
-
-
-class costomAddWorks_on(addWorks_on):
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
-
-
-class costomAddProjekt(addProjekt):
-
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
-
-
-class costomaddDepartmentLocation(addDepartmentLocation):
-
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomAddData(), HauptMainWindow))
-
-
-# second Button: select existing data
-class costomSelectData(selectData):
-
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-        self.verticalLayout_2.setAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomUi_MainWindow(), HauptMainWindow))
-        self.salaries.clicked.connect(lambda: returnToMain(self, costomSelectSalaries(), HauptMainWindow))
-        # self.addEmployee.clicked.connect(self.goToAddEmployee)
-        # self.addDepartment.clicked.connect(self.goToAddDepartment)
-        # self.addDepartmentLocation.clicked.connect(self.goToAddDepartmentLocation)
-        # self.addProject.clicked.connect(self.goToAddProjekt)
-        # self.addWorks_on.clicked.connect(self.goToAddWorks_on)
-
-class costomSelectSalaries(selectSalaries):
-
-    def retranslateUi(self, MainWindow):
-        super().retranslateUi(MainWindow)
-        self.isClicked()
-
-    def isClicked(self):
-        self.cancelButton.clicked.connect(lambda: returnToMain(self, costomSelectData(), HauptMainWindow))
-        # we use lambda to pass parameter to the function
-        self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
 
 
 
-'''
+
+
 
 
 

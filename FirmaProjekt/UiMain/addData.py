@@ -1,5 +1,4 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
-
 from UiMain.anotherFunction import returnToMain
 from addDataPyFiles.addDepartment import addDepartment
 from addDataPyFiles.addDepartmentLocation import addDepartmentLocation
