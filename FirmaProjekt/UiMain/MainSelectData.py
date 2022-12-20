@@ -1,6 +1,7 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 from UiMain.anotherFunction import returnToMain, printTableInTableWidget
+from selectDataPyFiles.selectSalaries import selectSalaries
 
 
 class selectData(object):
@@ -320,7 +321,7 @@ class selectData(object):
 
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
-        #self.salaries.clicked.connect(lambda: returnToMain(self, costomSelectSalaries(), HauptMainWindow))
+        self.salaries.clicked.connect(lambda: returnToMain(self, selectSalaries(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         # self.addEmployee.clicked.connect(self.goToAddEmployee)
         # self.addDepartment.clicked.connect(self.goToAddDepartment)
         # self.addDepartmentLocation.clicked.connect(self.goToAddDepartmentLocation)

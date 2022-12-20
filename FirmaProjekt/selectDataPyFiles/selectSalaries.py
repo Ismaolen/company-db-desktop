@@ -1,5 +1,8 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
+from UiMain.anotherFunction import returnToMain, printTableInTableWidget
+
+
 class selectSalaries(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
@@ -110,3 +113,14 @@ class selectSalaries(object):
         self.label_5.setText(_translate("MainWindow", "List of Salaries"))
         self.cancelButton.setText(_translate("MainWindow", "cancel"))
         self.showSalaries.setText(_translate("MainWindow", "Show Salaries"))
+
+        self.isClicked()
+
+    def __init__(self, HauptMainWindow, Ui_MainWindow):
+        self.HauptMainWindow = HauptMainWindow
+        self.Ui_MainWindow = Ui_MainWindow
+
+    def isClicked(self):
+        self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+        # we use lambda to pass parameter to the function
+        self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
