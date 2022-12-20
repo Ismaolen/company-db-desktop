@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="update">
-      <change afterPath="$PROJECT_DIR$/selectDataPyFiles/selectEmpAndMonthSalaries.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UiMain/MainSelectData.py" beforeDir="false" afterPath="$PROJECT_DIR$/UiMain/MainSelectData.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UiMain/MainUi.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UiMain/anotherFunction.py" beforeDir="false" afterPath="$PROJECT_DIR$/UiMain/anotherFunction.py" afterDir="false" />
-    </list>
+    <list default="true" id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="update" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -117,7 +111,7 @@
       <workItem from="1671429281294" duration="4158000" />
       <workItem from="1671462733584" duration="38339000" />
       <workItem from="1671557674317" duration="13964000" />
-      <workItem from="1671572310627" duration="7928000" />
+      <workItem from="1671572310627" duration="8047000" />
     </task>
     <task id="LOCAL-00001" summary="update">
       <created>1671572439547</created>
@@ -175,7 +169,14 @@
       <option name="project" value="LOCAL" />
       <updated>1671577976434</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="update">
+      <created>1671580390278</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1671580390278</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
