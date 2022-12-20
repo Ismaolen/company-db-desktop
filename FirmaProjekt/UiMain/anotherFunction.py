@@ -1,6 +1,8 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 import MySQLdb as mdb
 from PyQt6.QtWidgets import QHeaderView
+
+
 def returnToMain(self, wichWindow, HauptMainWindow):
     self.sub_window = QtWidgets.QMainWindow()
     self.ui = wichWindow
@@ -8,6 +10,7 @@ def returnToMain(self, wichWindow, HauptMainWindow):
     HauptMainWindow.centralWidget().setVisible(False)
     HauptMainWindow.setCentralWidget(self.sub_window)
     self.sub_window.show()
+
 
 def setTableStayle(tableWidget):
     tableWidget.setStyleSheet("font:  35pt \"Cantarell\";\n"
@@ -48,6 +51,7 @@ def printRowsAndColumnsInTable(tableWidget, column, rows):
                 item.setTextAlignment(Qt.AlignmentFlag.AlignRight)
                 tableWidget.setItem(rowNum, columnNum, item)
             '''
+
 
 def printTableInTableWidget(tableWidget, sqlCommand="select * from table_db;"):
     db = connectToDataBase()
