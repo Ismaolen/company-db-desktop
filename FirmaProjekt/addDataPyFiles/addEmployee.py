@@ -4,7 +4,7 @@ from PyQt6.QtWidgets import QLayout, QVBoxLayout, QTableView, QHeaderView, QMess
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 from UiMain.anotherFunction import returnToMain
-from UserMainWindow import costomAddData
+# from UserMainWindow import costomAddData
 
 
 class addEmployee(object):
@@ -331,8 +331,9 @@ class addEmployee(object):
         self.gridLayout_2.setSpacing(40)
 
     # define a constructor
-    def __init__(self, HauptMainWindow):
+    def __init__(self, HauptMainWindow, Ui_MainWindow):
         self.HauptMainWindow = HauptMainWindow
+        self.Ui_MainWindow = Ui_MainWindow
 
     '''
     def retranslateUi(self, MainWindow):
@@ -342,4 +343,4 @@ class addEmployee(object):
     '''
 
     def isClicked(self):
-        self.cancelButton_2.clicked.connect(lambda: returnToMain(self, costomAddData(), self.HauptMainWindow))
+        self.cancelButton_2.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))

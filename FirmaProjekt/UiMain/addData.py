@@ -1,6 +1,8 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 from UiMain.anotherFunction import returnToMain
+from addDataPyFiles.addDepartment import addDepartment
+from addDataPyFiles.addEmployee import addEmployee
 
 
 class addData(object):
@@ -336,8 +338,8 @@ class addData(object):
 
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
-        #self.addEmployee.clicked.connect(lambda: returnToMain(self, addEmployee(HauptMainWindow), HauptMainWindow))
-        #self.addDepartment.clicked.connect(lambda: returnToMain(self, costomAddDepartment(), HauptMainWindow))
+        self.addEmployee.clicked.connect(lambda: returnToMain(self, addEmployee(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
+        self.addDepartment.clicked.connect(lambda: returnToMain(self, addDepartment(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         #self.addDepartmentLocation.clicked.connect(lambda: returnToMain(self, costomaddDepartmentLocation(), HauptMainWindow))
         #self.addProject.clicked.connect(lambda: returnToMain(self, costomAddProjekt(), HauptMainWindow))
         #self.addWorks_on.clicked.connect(lambda: returnToMain(self, costomAddWorks_on(), HauptMainWindow))
