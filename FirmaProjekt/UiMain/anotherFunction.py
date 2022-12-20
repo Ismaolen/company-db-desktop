@@ -10,7 +10,7 @@ def returnToMain(self, wichWindow, HauptMainWindow):
     self.sub_window.show()
 
 def setTableStayle(tableWidget):
-    tableWidget.setStyleSheet("font: 800 15pt \"Cantarell\";\n"
+    tableWidget.setStyleSheet("font:  35pt \"Cantarell\";\n"
                               "color:rgb(0, 0, 0);\n"
                               "background-color: rgb(255, 255, 255);")
     # to set columwidth group by Text size
@@ -42,7 +42,12 @@ def printRowsAndColumnsInTable(tableWidget, column, rows):
     for columnNum in range(len(column)):
         for rowNum in range(len(rows)):
             tableWidget.setItem(rowNum, columnNum, QtWidgets.QTableWidgetItem(str(rows[rowNum][columnNum])))
-
+            '''
+            if str(rows[rowNum][columnNum]).isdecimal():
+                item = QtWidgets.QTableWidgetItem(str(rows[rowNum][columnNum]))
+                item.setTextAlignment(Qt.AlignmentFlag.AlignRight)
+                tableWidget.setItem(rowNum, columnNum, item)
+            '''
 
 def printTableInTableWidget(tableWidget, sqlCommand="select * from table_db;"):
     db = connectToDataBase()
