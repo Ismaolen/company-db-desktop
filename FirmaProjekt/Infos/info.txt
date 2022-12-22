@@ -1,0 +1,19 @@
+how to creat mysql database
+
+to connect to database with terminal: mysql -u ismail -p
+                                      mysql -u root -p
+    DBNAME = "firma"
+    DBHOST = "localhost"
+    DBUSER = "<DB_USER>"
+    DBPASS = "<DB_PASSWORD>"
+
+    DBNAME = "firma"
+    DBHOST = "localhost"
+    DBUSER = "<ROOT_DB_USER>"
+    DBPASS = "<ROOT_DB_PASSWORD>"
+
+to show users: SELECT User, Host, plugin FROM mysql.user;
+https://www.liquidweb.com/kb/create-a-mysql-database-on-linux-via-command-line/
+https://stackoverflow.com/questions/39281594/error-1698-28000-access-denied-for-user-rootlocalhost
+https://www.tutorialspoint.com/show-mysql-host-via-sql-command
+https://stackoverflow.com/questions/4371/how-do-i-retrieve-my-mysql-username-and-password

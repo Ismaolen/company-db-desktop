@@ -23,8 +23,8 @@ def setTableStayle(tableWidget):
 def connectToDataBase():
     DBNAME = "firma"
     DBHOST = "localhost"
-    DBUSER = "root"
-    DBPASS = "root"
+    DBUSER = "<DB_USER>"
+    DBPASS = "<DB_PASSWORD>"
     db = mdb.connect(DBHOST, DBUSER, DBPASS, DBNAME)
     return db
 
@@ -53,7 +53,7 @@ def printRowsAndColumnsInTable(tableWidget, column, rows):
             '''
 
 
-def printTableInTableWidget(tableWidget, sqlCommand="select * from table_db;"):
+def printTableInTableWidget(tableWidget, sqlCommand="SELECT User, Host, plugin FROM mysql.user;"):
     db = connectToDataBase()
     cursor = db.cursor()
     print("Connected")  # to do later for break the funktion if error habens with the connection
