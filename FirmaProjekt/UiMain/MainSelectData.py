@@ -5,6 +5,7 @@ from selectDataPyFiles.selectBirthDayAndAdressOfSomeEmployee import selectBirthD
 from selectDataPyFiles.selectEmpAndMonthSalaries import selectEmpAndMonthSalaries
 from selectDataPyFiles.selectNameAllEmpInLoc import selectNameAllEmpInLoc
 from selectDataPyFiles.selectSalaries import selectSalaries
+from selectDataPyFiles.selectWithSqlCommand import selectWithSqlCommand
 
 
 class selectData(object):
@@ -328,5 +329,6 @@ class selectData(object):
         self.employeWithMonthSalarie.clicked.connect(lambda: returnToMain(self, selectEmpAndMonthSalaries(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         self.dateAndAdressOfParticularEmployee.clicked.connect(lambda: returnToMain(self, selectBirthDayAndAdressOfSomeEmployee(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         self.nameAllEmployeeInALocation.clicked.connect(lambda: returnToMain(self, selectNameAllEmpInLoc(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        #self.ListsSpecialDataWithSqlCommands.clicked.connect(self.goToAddProjekt)
+        self.ListsSpecialDataWithSqlCommands.clicked.connect(lambda: returnToMain(self, selectWithSqlCommand(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
+
         # self.addWorks_on.clicked.connect(self.goToAddWorks_on)

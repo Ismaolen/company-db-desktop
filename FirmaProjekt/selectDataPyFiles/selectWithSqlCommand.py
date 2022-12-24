@@ -8,8 +8,10 @@
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
+from UiMain.anotherFunction import returnToMain, printTableInTableWidget
 
-class Ui_MainWindow(object):
+
+class selectWithSqlCommand(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(905, 517)
@@ -143,3 +145,14 @@ class Ui_MainWindow(object):
         self.cancelButton.setText(_translate("MainWindow", "cancel"))
         self.showSalaries.setText(_translate("MainWindow", "Show"))
         self.selectCommand.setPlaceholderText(_translate("MainWindow", "Add sql select command"))
+
+        self.isClicked()
+
+    def __init__(self, HauptMainWindow, Ui_MainWindow):
+            self.HauptMainWindow = HauptMainWindow
+            self.Ui_MainWindow = Ui_MainWindow
+
+    def isClicked(self):
+            self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+            # we use lambda to pass parameter to the function
+            self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
