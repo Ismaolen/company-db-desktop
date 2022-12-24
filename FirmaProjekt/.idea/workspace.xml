@@ -6,8 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="update">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserMainWindow.py" beforeDir="false" afterPath="$PROJECT_DIR$/UserMainWindow.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/toDo/TODO.txt" beforeDir="false" afterPath="$PROJECT_DIR$/toDo/TODO.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UiMain/MainRemoveData.py" beforeDir="false" afterPath="$PROJECT_DIR$/UiMain/MainRemoveData.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,7 +132,7 @@
       <workItem from="1671761971445" duration="70000" />
       <workItem from="1671762183224" duration="218000" />
       <workItem from="1671832184604" duration="263000" />
-      <workItem from="1671856644746" duration="8486000" />
+      <workItem from="1671856644746" duration="9187000" />
     </task>
     <task id="LOCAL-00001" summary="update">
       <created>1671572439547</created>
@@ -275,7 +274,14 @@
       <option name="project" value="LOCAL" />
       <updated>1671861371403</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="update">
+      <created>1671865266225</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1671865266225</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -337,7 +343,7 @@
     <SUITE FILE_PATH="coverage/pythonProject2$mn2.coverage" NAME="MainWindow Coverage Results" MODIFIED="1669064252317" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/pythonProject2$test.coverage" NAME="test Coverage Results" MODIFIED="1669051868068" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/FirmaProjekt$addData.coverage" NAME="addData Coverage Results" MODIFIED="1671574603993" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UiMain" />
-    <SUITE FILE_PATH="coverage/FirmaProjekt$UserMainWindow.coverage" NAME="UserMainWindow Coverage Results" MODIFIED="1671865241038" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/FirmaProjekt$UserMainWindow.coverage" NAME="UserMainWindow Coverage Results" MODIFIED="1671865909544" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/pythonProject2$untitled.coverage" NAME="untitled Coverage Results" MODIFIED="1669052865707" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/FirmaProjekt$secondWindow.coverage" NAME="secondWindow Coverage Results" MODIFIED="1671433046473" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UiFiles" />
     <SUITE FILE_PATH="coverage/FirmaProjekt$main.coverage" NAME="main Coverage Results" MODIFIED="1671375953396" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
