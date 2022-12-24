@@ -1,4 +1,6 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
+
+from UiMain.MainRemoveData import MainRemoveData
 from UiMain.MainSelectData import selectData
 from UiMain.addData import addData
 from UiMain.anotherFunction import returnToMain
@@ -240,7 +242,7 @@ class Ui_MainWindow(object):
         # we have to call this funktion in Class
         self.addData.clicked.connect(lambda: returnToMain(self, addData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))  # in work
         self.selectData.clicked.connect(lambda: returnToMain(self, selectData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))  # in work
-        # self.removeData.clicked.connect(self.openMainWindowInMainWindow)  # TODO
+        self.removeData.clicked.connect(lambda: returnToMain(self, MainRemoveData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))
         self.exitProgramm.clicked.connect(app.exit)  # to exit programm
 
 
