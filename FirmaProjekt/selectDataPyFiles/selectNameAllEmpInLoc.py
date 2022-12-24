@@ -8,8 +8,10 @@
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
+from UiMain.anotherFunction import returnToMain, printTableInTableWidget
 
-class Ui_MainWindow(object):
+
+class selectNameAllEmpInLoc(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(905, 517)
@@ -76,15 +78,15 @@ class Ui_MainWindow(object):
 "")
         self.cancelButton.setObjectName("cancelButton")
         self.horizontalLayout.addWidget(self.cancelButton, 0, QtCore.Qt.AlignmentFlag.AlignTop)
-        self.showSalaries = QtWidgets.QPushButton(self.centralwidget)
+        self.showEmployee = QtWidgets.QPushButton(self.centralwidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Minimum)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.showSalaries.sizePolicy().hasHeightForWidth())
-        self.showSalaries.setSizePolicy(sizePolicy)
-        self.showSalaries.setMinimumSize(QtCore.QSize(250, 40))
-        self.showSalaries.setMaximumSize(QtCore.QSize(250, 80))
-        self.showSalaries.setStyleSheet("QPushButton\n"
+        sizePolicy.setHeightForWidth(self.showEmployee.sizePolicy().hasHeightForWidth())
+        self.showEmployee.setSizePolicy(sizePolicy)
+        self.showEmployee.setMinimumSize(QtCore.QSize(250, 40))
+        self.showEmployee.setMaximumSize(QtCore.QSize(250, 80))
+        self.showEmployee.setStyleSheet("QPushButton\n"
 "{\n"
 "    background:#5e61ff;\n"
 "    border-radius: 50px;\n"
@@ -102,8 +104,8 @@ class Ui_MainWindow(object):
 "background: #49ebff;\n"
 "}\n"
 "")
-        self.showSalaries.setObjectName("showSalaries")
-        self.horizontalLayout.addWidget(self.showSalaries)
+        self.showEmployee.setObjectName("showSalaries")
+        self.horizontalLayout.addWidget(self.showEmployee)
         self.gridLayout.addLayout(self.horizontalLayout, 5, 0, 1, 1)
         self.lineEdit = QtWidgets.QLineEdit(self.centralwidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding, QtWidgets.QSizePolicy.Policy.MinimumExpanding)
@@ -141,5 +143,16 @@ class Ui_MainWindow(object):
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
         self.label_5.setText(_translate("MainWindow", "List of all employees in a given location"))
         self.cancelButton.setText(_translate("MainWindow", "cancel"))
-        self.showSalaries.setText(_translate("MainWindow", "Show empoloyees"))
+        self.showEmployee.setText(_translate("MainWindow", "Show empoloyees"))
         self.lineEdit.setPlaceholderText(_translate("MainWindow", "Add location name"))
+
+        self.isClicked()
+
+    def __init__(self, HauptMainWindow, Ui_MainWindow):
+            self.HauptMainWindow = HauptMainWindow
+            self.Ui_MainWindow = Ui_MainWindow
+
+    def isClicked(self):
+            self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+            # we use lambda to pass parameter to the function
+            self.showEmployee.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))

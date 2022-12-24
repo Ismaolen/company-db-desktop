@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="" />
+    <list default="true" id="86371d41-b219-4323-b66e-c5db44afca9e" name="Changes" comment="update">
+      <change beforePath="$PROJECT_DIR$/selectDataPyFiles/selectNameAllEmpInLoc.py" beforeDir="false" afterPath="$PROJECT_DIR$/selectDataPyFiles/selectNameAllEmpInLoc.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -62,11 +64,11 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/selectDataPyFiles" />
       <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UiMain" />
       <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt" />
       <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\toDo" />
       <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UiFiles\selectDataUiFiles" />
-      <recent name="C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester4\2_Datenbanken\FirmaProjekt\UiFiles\addDataUiFiles" />
     </key>
   </component>
   <component name="RunManager">
@@ -129,7 +131,7 @@
       <workItem from="1671761971445" duration="70000" />
       <workItem from="1671762183224" duration="218000" />
       <workItem from="1671832184604" duration="263000" />
-      <workItem from="1671856644746" duration="3558000" />
+      <workItem from="1671856644746" duration="3855000" />
     </task>
     <task id="LOCAL-00001" summary="update">
       <created>1671572439547</created>
@@ -229,7 +231,21 @@
       <option name="project" value="LOCAL" />
       <updated>1671856663878</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="update">
+      <created>1671860344906</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1671860344906</updated>
+    </task>
+    <task id="LOCAL-00016" summary="update">
+      <created>1671860489154</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1671860489154</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

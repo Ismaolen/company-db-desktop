@@ -3,6 +3,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 from UiMain.anotherFunction import returnToMain, printTableInTableWidget
 from selectDataPyFiles.selectBirthDayAndAdressOfSomeEmployee import selectBirthDayAndAdressOfSomeEmployee
 from selectDataPyFiles.selectEmpAndMonthSalaries import selectEmpAndMonthSalaries
+from selectDataPyFiles.selectNameAllEmpInLoc import selectNameAllEmpInLoc
 from selectDataPyFiles.selectSalaries import selectSalaries
 
 
@@ -326,6 +327,6 @@ class selectData(object):
         self.salaries.clicked.connect(lambda: returnToMain(self, selectSalaries(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         self.employeWithMonthSalarie.clicked.connect(lambda: returnToMain(self, selectEmpAndMonthSalaries(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         self.dateAndAdressOfParticularEmployee.clicked.connect(lambda: returnToMain(self, selectBirthDayAndAdressOfSomeEmployee(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        #self.nameAllEmployeeInALocation.clicked.connect(self.goToAddDepartmentLocation)
+        self.nameAllEmployeeInALocation.clicked.connect(lambda: returnToMain(self, selectNameAllEmpInLoc(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
         #self.ListsSpecialDataWithSqlCommands.clicked.connect(self.goToAddProjekt)
         # self.addWorks_on.clicked.connect(self.goToAddWorks_on)
