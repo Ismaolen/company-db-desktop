@@ -321,14 +321,27 @@ class selectData(object):
         self.HauptMainWindow = HauptMainWindow
         self.Ui_MainWindow = Ui_MainWindow
 
-
-
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
-        self.salaries.clicked.connect(lambda: returnToMain(self, selectSalaries(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.employeWithMonthSalarie.clicked.connect(lambda: returnToMain(self, selectEmpAndMonthSalaries(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.dateAndAdressOfParticularEmployee.clicked.connect(lambda: returnToMain(self, selectBirthDayAndAdressOfSomeEmployee(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.nameAllEmployeeInALocation.clicked.connect(lambda: returnToMain(self, selectNameAllEmpInLoc(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.ListsSpecialDataWithSqlCommands.clicked.connect(lambda: returnToMain(self, selectWithSqlCommand(self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
+        self.salaries.clicked.connect(lambda: returnToMain(self, selectSalaries(self.HauptMainWindow,
+                                                                                selectData(self.HauptMainWindow,
+                                                                                           self.Ui_MainWindow)),
+                                                           self.HauptMainWindow))
+        self.employeWithMonthSalarie.clicked.connect(lambda: returnToMain(self, selectEmpAndMonthSalaries(
+            self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
+        self.dateAndAdressOfParticularEmployee.clicked.connect(lambda: returnToMain(self,
+                                                                                    selectBirthDayAndAdressOfSomeEmployee(
+                                                                                        self.HauptMainWindow,
+                                                                                        selectData(self.HauptMainWindow,
+                                                                                                   self.Ui_MainWindow)),
+                                                                                    self.HauptMainWindow))
+        self.nameAllEmployeeInALocation.clicked.connect(lambda: returnToMain(self,
+                                                                             selectNameAllEmpInLoc(self.HauptMainWindow,
+                                                                                                   selectData(
+                                                                                                       self.HauptMainWindow,
+                                                                                                       self.Ui_MainWindow)),
+                                                                             self.HauptMainWindow))
+        self.ListsSpecialDataWithSqlCommands.clicked.connect(lambda: returnToMain(self, selectWithSqlCommand(
+            self.HauptMainWindow, selectData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
 
         # self.addWorks_on.clicked.connect(self.goToAddWorks_on)
