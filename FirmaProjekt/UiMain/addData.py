@@ -337,13 +337,27 @@ class addData(object):
         self.HauptMainWindow = HauptMainWindow
         self.Ui_MainWindow = Ui_MainWindow
 
-
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
-        self.addEmployee.clicked.connect(lambda: returnToMain(self, addEmployee(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.addDepartment.clicked.connect(lambda: returnToMain(self, addDepartment(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.addDepartmentLocation.clicked.connect(lambda: returnToMain(self, addDepartmentLocation(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.addProject.clicked.connect(lambda: returnToMain(self, addProjekt(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-        self.addWorks_on.clicked.connect(lambda: returnToMain(self, addWorks_on(self.HauptMainWindow, addData(self.HauptMainWindow, self.Ui_MainWindow)), self.HauptMainWindow))
-
-
+        self.addEmployee.clicked.connect(lambda: returnToMain(self, addEmployee(self.HauptMainWindow,
+                                                                                addData(self.HauptMainWindow,
+                                                                                        self.Ui_MainWindow)),
+                                                              self.HauptMainWindow))
+        self.addDepartment.clicked.connect(lambda: returnToMain(self, addDepartment(self.HauptMainWindow,
+                                                                                    addData(self.HauptMainWindow,
+                                                                                            self.Ui_MainWindow)),
+                                                                self.HauptMainWindow))
+        self.addDepartmentLocation.clicked.connect(lambda: returnToMain(self,
+                                                                        addDepartmentLocation(self.HauptMainWindow,
+                                                                                              addData(
+                                                                                                  self.HauptMainWindow,
+                                                                                                  self.Ui_MainWindow)),
+                                                                        self.HauptMainWindow))
+        self.addProject.clicked.connect(lambda: returnToMain(self, addProjekt(self.HauptMainWindow,
+                                                                              addData(self.HauptMainWindow,
+                                                                                      self.Ui_MainWindow)),
+                                                             self.HauptMainWindow))
+        self.addWorks_on.clicked.connect(lambda: returnToMain(self, addWorks_on(self.HauptMainWindow,
+                                                                                addData(self.HauptMainWindow,
+                                                                                        self.Ui_MainWindow)),
+                                                              self.HauptMainWindow))
