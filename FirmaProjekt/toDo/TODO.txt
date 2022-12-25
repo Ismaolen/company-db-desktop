@@ -1,6 +1,6 @@
 #TODO
 1- create the pages for selectdata #In work                 ✓
 2- creat the pages for removedata                           ✓
-3- add functions for button work for the Page addData
+3- add functions for button work for the Page addData       ✓
 4- add functions for button work for the Page selectdata
 5- add functions for button work for the Page removedata
