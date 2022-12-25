@@ -396,7 +396,7 @@ class addEmployee(object):
     def setLineeditBirthdateFormat(self):
         # https://stackoverflow.com/questions/53611816/input-mask-and-validator-for-date-in-qlineedit
         # rDate = QRegularExpression("(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1][0-2])-(19[0-9][0-9]|20[0-9][0-9])")
-        rDate = QRegularExpression("(19[0-9][0-9]|20[0-9][0-9])-(0[1-9]|[1][0-2])-(0[1-9]|[12][0-9]|3[01])")
+        rDate = QRegularExpression("(19[0-9][0-9]|20[0-9][0-9])-([1-9]|[1][0-2])-(0[1-9]|[12][0-9]|3[01])")
         valida = QRegularExpressionValidator(rDate)
         self.birthday.setValidator(valida)
 
@@ -409,7 +409,7 @@ class addEmployee(object):
         widget.setMaxLength(10)
 
     def setSSNFormat(self, widget):
-        rDate = QRegularExpression("[0-9]*")
+        rDate = QRegularExpression("[1-9][0-9]*")
         valida = QRegularExpressionValidator(rDate)
         widget.setValidator(valida)
         widget.setMaxLength(9)
@@ -425,12 +425,12 @@ class addEmployee(object):
         self.minit.setMaxLength(1)
 
     def setSalaryFormat(self):
-        rDate = QRegularExpression("[0-9]*")
+        rDate = QRegularExpression("[1-9][0-9]*")
         valida = QRegularExpressionValidator(rDate)
         self.salary.setValidator(valida)
         self.salary.setMaxLength(5)
     def setDNOFormat(self):
-        rDate = QRegularExpression("[0-9]")
+        rDate = QRegularExpression("[1-9]")
         valida = QRegularExpressionValidator(rDate)
         self.dno.setValidator(valida)
         self.dno.setMaxLength(1)

@@ -1,5 +1,6 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
 
 from UiMain.MainRemoveData import MainRemoveData
 from UiMain.MainSelectData import selectData
@@ -238,6 +239,7 @@ class Ui_MainWindow(object):
         self.exitProgramm.setText(_translate("MainWindow", "Quit program"))
         self.isClicked()
 
+
     def isClicked(self):
         # we have to call this funktion in Class
         self.addData.clicked.connect(
@@ -247,6 +249,8 @@ class Ui_MainWindow(object):
         self.removeData.clicked.connect(
             lambda: returnToMain(self, MainRemoveData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))
         self.exitProgramm.clicked.connect(app.exit)  # to exit programm
+
+
 
 
 '''

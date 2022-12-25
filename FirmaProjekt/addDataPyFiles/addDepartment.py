@@ -1,5 +1,9 @@
 from PyQt6 import QtCore, QtWidgets
-from UiMain.anotherFunction import returnToMain
+from PyQt6.QtCore import QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
+from PyQt6.QtWidgets import QMessageBox
+
+from UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class addDepartment(object):
@@ -79,7 +83,7 @@ class addDepartment(object):
                                         "    border-bottom:1px solid #717072;\n"
                                         "font-size:24px;\n"
                                         "}")
-        self.mgrStartDate.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
+        # self.mgrStartDate.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         self.mgrStartDate.setObjectName("mgrStartDate")
         self.gridLayout.addWidget(self.mgrStartDate, 6, 0, 1, 1)
         self.label_5 = QtWidgets.QLabel(self.centralwidget)
@@ -191,6 +195,10 @@ class addDepartment(object):
         self.dpartmentNumber.setPlaceholderText(_translate("MainWindow", "Department number"))
 
         self.isClicked()
+        self.setDepartmentNameFormat()
+        self.setDepartmentNummberFormat()
+        self.setManagerSSNFormat()
+        self.setManagerStartDataFormat()
 
     # define a constructor
     def __init__(self, HauptMainWindow, Ui_MainWindow):
@@ -199,7 +207,83 @@ class addDepartment(object):
 
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+        self.connectButton.clicked.connect(self.addDEPARTMENT)
 
+    def setDepartmentNameFormat(self):
+        # https://stackoverflow.com/questions/53611816/input-mask-and-validator-for-date-in-qlineedit
+        # rDate = QRegularExpression("([A-Z]|[a-z]|[ä]|[Ä]|[ü]|[Ü]|[ö]|[Ö])+")
+        rDate = QRegularExpression("[A-Za-zäüöÄÜÖ]*")
+        valida = QRegularExpressionValidator(rDate)
+        self.departmentName.setValidator(valida)
+        self.departmentName.setMaxLength(20)
+
+    def setDepartmentNummberFormat(self):
+        rDate = QRegularExpression("[1-9]")
+        valida = QRegularExpressionValidator(rDate)
+        self.dpartmentNumber.setValidator(valida)
+        self.dpartmentNumber.setMaxLength(1)
+
+    def setManagerSSNFormat(self):
+        rDate = QRegularExpression("[1-9][0-9]*")
+        valida = QRegularExpressionValidator(rDate)
+        self.managerSnn.setValidator(valida)
+        self.managerSnn.setMaxLength(9)
+
+    def setManagerStartDataFormat(self):
+        # https://stackoverflow.com/questions/53611816/input-mask-and-validator-for-date-in-qlineedit
+        # rDate = QRegularExpression("(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1][0-2])-(19[0-9][0-9]|20[0-9][0-9])")
+        rDate = QRegularExpression("(19[0-9][0-9]|20[0-9][0-9])-([1-9]|[1][0-2])-(0[1-9]|[12][0-9]|3[01])")
+        valida = QRegularExpressionValidator(rDate)
+        self.mgrStartDate.setValidator(valida)
+
+    def addDEPARTMENT(self):
+        departmentName = self.departmentName.text()
+        departmentNumber = self.dpartmentNumber.text()
+        ManagerSSN = self.managerSnn.text()
+        managerStartData = self.mgrStartDate.text()
+        db = connectToDataBase()
+        cursor = db.cursor()
+        print("Connected1")  # to do later for break the funktion if error habens with the connection
+        sql = "INSERT INTO DEPARTMENT VALUES(%s, %s, %s, %s)"
+        values = (departmentName, departmentNumber, ManagerSSN, managerStartData)
+        try:
+            cursor.execute(sql, values)  # to do the sql command
+            db.commit()
+        except:
+            # print("error catched!", db.error())
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+                # "width:250%;\n"
+                # "min-height:350px;\n"
+                # "height: 100%;\n"
+            )
+            self.msg.show()
+            db.close()
+            return
+        # print("error catched!", db.error())
+        self.msg = QMessageBox()
+        self.msg.setIcon(QMessageBox.Icon.Information)
+        self.msg.setWindowTitle("Data Save")
+        self.msg.setText("Date saved successfully")
+        self.msg.setStyleSheet(
+            "color:white;\n"
+            "border-bottom:1px solid #717072;\n"
+            "font-size:20px;\n"
+            "button { width:580px; display: inline-block; }"
+            # "width:250%;\n"
+            # "min-height:350px;\n"
+            # "height: 100%;\n"
+        )
+        self.msg.show()
+
+        db.close()
 
 
 '''
