@@ -13,9 +13,10 @@ class MainRemoveData(object):
         MainWindow.setMinimumSize(QtCore.QSize(0, 0))
         font = QtGui.QFont()
         font.setFamily("century gothic")
-        font.setPointSize(-1)
+        font.setPointSize(1)
         MainWindow.setFont(font)
-        MainWindow.setStyleSheet("background-image: url(:/images/images/neuronalNetwork.png);\n"
+        MainWindow.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
+                                 "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
                                  "font-family:century gothic;\n"
                                  "font-size:24px;\n"
                                  "")
@@ -26,7 +27,8 @@ class MainRemoveData(object):
         self.frame = QtWidgets.QFrame(self.centralwidget)
         self.frame.setMinimumSize(QtCore.QSize(0, 0))
         self.frame.setToolTip("")
-        self.frame.setStyleSheet("background-image: url(:/images/images/neuronalNetwork.png);\n"
+        self.frame.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
+                                 "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
                                  "background:rgba(0,0,0,0.8);\n"
                                  "border-radius:15px;\n"
                                  "\n"

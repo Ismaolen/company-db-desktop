@@ -1,4 +1,5 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtCore import Qt
 
 from UiMain.MainRemoveData import MainRemoveData
 from UiMain.MainSelectData import selectData
@@ -6,9 +7,7 @@ from UiMain.addData import addData
 from UiMain.anotherFunction import returnToMain
 
 
-
 class Ui_MainWindow(object):
-
 
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
@@ -16,11 +15,12 @@ class Ui_MainWindow(object):
         MainWindow.setMinimumSize(QtCore.QSize(0, 0))
         font = QtGui.QFont()
         font.setFamily("century gothic")
-        font.setPointSize(-1)
+        font.setPointSize(1)
         MainWindow.setFont(font)
-        MainWindow.setStyleSheet("background-image: url(C:/Users/neuronalNetwork.png);\n "
+        MainWindow.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
+                                 "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
                                  # "background-repeat: no-repeat;"
-                                 "font-family:century gothic;\n"
+                                 "font-family: century gothic;\n"
                                  "font-size:24px;\n"
                                  "")
         self.centralwidget = QtWidgets.QWidget(MainWindow)
@@ -240,18 +240,13 @@ class Ui_MainWindow(object):
 
     def isClicked(self):
         # we have to call this funktion in Class
-        self.addData.clicked.connect(lambda: returnToMain(self, addData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))  # in work
-        self.selectData.clicked.connect(lambda: returnToMain(self, selectData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))  # in work
-        self.removeData.clicked.connect(lambda: returnToMain(self, MainRemoveData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))
+        self.addData.clicked.connect(
+            lambda: returnToMain(self, addData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))  # in work
+        self.selectData.clicked.connect(
+            lambda: returnToMain(self, selectData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))  # in work
+        self.removeData.clicked.connect(
+            lambda: returnToMain(self, MainRemoveData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))
         self.exitProgramm.clicked.connect(app.exit)  # to exit programm
-
-
-
-
-
-
-
-
 
 
 '''

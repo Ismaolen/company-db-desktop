@@ -1,10 +1,9 @@
-# Buttons in the first Button:
+from PyQt6 import QtCore, QtWidgets, QtGui
+from PyQt6.QtCore import QSize, QRegularExpression, Qt
+from PyQt6.QtGui import QFont, QRegularExpressionValidator
+from PyQt6.QtWidgets import QMessageBox, QErrorMessage, QSizePolicy, QWhatsThis, QWidget
 
-from PyQt6.QtWidgets import QLayout, QVBoxLayout, QTableView, QHeaderView, QMessageBox as massegeBox
-from PyQt6 import QtCore, QtGui, QtWidgets
-
-from UiMain.anotherFunction import returnToMain
-# from UserMainWindow import costomAddData
+from UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class addEmployee(object):
@@ -125,7 +124,7 @@ class addEmployee(object):
                                "    border-bottom:1px solid #717072;\n"
                                "font-size:24px;\n"
                                "}")
-        self.ssn.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
+        # self.ssn.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         self.ssn.setObjectName("ssn")
         self.gridLayout_2.addWidget(self.ssn, 6, 0, 1, 1)
         self.sex = QtWidgets.QLineEdit(self.centralwidget)
@@ -329,6 +328,14 @@ class addEmployee(object):
         self.isClicked()
         self.gridLayout_2.setAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
         self.gridLayout_2.setSpacing(40)
+        self.setLineeditBirthdateFormat()
+        self.setNameFormat(self.firstName)
+        self.setNameFormat(self.lastName)
+        self.setSSNFormat(self.ssn)
+        self.setSSNFormat(self.superSsn)
+        self.adress.setMaxLength(30)
+        self.setSexFormat()
+        self.setMinitFormat()
 
     # define a constructor
     def __init__(self, HauptMainWindow, Ui_MainWindow):
@@ -344,10 +351,79 @@ class addEmployee(object):
 
     def isClicked(self):
         self.cancelButton_2.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+        self.addData_2.clicked.connect(self.addEmployee)
 
+    def addEmployee(self):
+        firstName = self.firstName.text()
+        lastName = self.lastName.text()
+        birthDay = self.birthday.text()
+        adress = self.adress.text()
+        minit = self.minit.text()
+        salary = self.salary.text()
+        dno = self.dno.text()
+        sex = self.sex.text()
+        ssn = self.ssn.text()
+        superssn = self.superSsn.text()
+        db = connectToDataBase()
+        cursor = db.cursor()
+        print("Connected1")  # to do later for break the funktion if error habens with the connection
+        sql = "INSERT INTO EMPLOYEE VALUES(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+        values = ('Johne', 'B', 'Smith', 123456781, '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000, 333445555, 5)
+        try:
+            cursor.execute(sql, values)  # to do the sql command
+            db.commit()
+        except:
+            # print("error catched!", db.error())
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+                # "width:250%;\n"
+                # "min-height:350px;\n"
+                # "height: 100%;\n"
+            )
+            self.msg.show()
+            return
+        db.close()
+
+    def setLineeditBirthdateFormat(self):
+        # https://stackoverflow.com/questions/53611816/input-mask-and-validator-for-date-in-qlineedit
+        rDate = QRegularExpression("(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1][0-2])-(19[0-9][0-9]|20[0-9][0-9])")
+        valida = QRegularExpressionValidator(rDate)
+        self.birthday.setValidator(valida)
+
+    def setNameFormat(self, widget):
+        # https://stackoverflow.com/questions/53611816/input-mask-and-validator-for-date-in-qlineedit
+        # rDate = QRegularExpression("([A-Z]|[a-z]|[ä]|[Ä]|[ü]|[Ü]|[ö]|[Ö])+")
+        rDate = QRegularExpression("[A-Za-zäüöÄÜÖ]*")
+        valida = QRegularExpressionValidator(rDate)
+        widget.setValidator(valida)
+        widget.setMaxLength(10)
+
+    def setSSNFormat(self, widget):
+        rDate = QRegularExpression("[0-9]*")
+        valida = QRegularExpressionValidator(rDate)
+        widget.setValidator(valida)
+        widget.setMaxLength(9)
+    def setSexFormat(self):
+        rDate = QRegularExpression("[MF]")
+        valida = QRegularExpressionValidator(rDate)
+        self.sex.setValidator(valida)
+        self.sex.setMaxLength(1)
+    def setMinitFormat(self):
+        rDate = QRegularExpression("[A-Z]")
+        valida = QRegularExpressionValidator(rDate)
+        self.minit.setValidator(valida)
+        self.minit.setMaxLength(1)
 
 
 '''
+how to override a class
 class customaddEmployee(addEmployee):
     def retranslateUi(self, MainWindow):
         # to ovverride a funktion with out to write a funktion complete again
