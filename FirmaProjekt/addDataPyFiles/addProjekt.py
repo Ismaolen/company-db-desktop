@@ -218,7 +218,7 @@ class addProjekt(object):
         self.projektName.setMaxLength(20)
 
     def setProjektNumberFormat(self):
-        rDate = QRegularExpression("[1-9]*")
+        rDate = QRegularExpression("[1-9][0-9]*")
         valida = QRegularExpressionValidator(rDate)
         self.projektNumber.setValidator(valida)
         self.projektNumber.setMaxLength(3)
@@ -283,6 +283,5 @@ class addProjekt(object):
             # "height: 100%;\n"
         )
         self.msg.show()
-
         db.close()
 

@@ -1,6 +1,9 @@
 from PyQt6 import QtCore, QtWidgets
+from PyQt6.QtCore import QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
+from PyQt6.QtWidgets import QMessageBox
 
-from UiMain.anotherFunction import returnToMain
+from UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class addWorks_on(object):
@@ -170,6 +173,9 @@ class addWorks_on(object):
         self.connectButton.setText(_translate("MainWindow", "Add data"))
         self.projectNumber.setPlaceholderText(_translate("MainWindow", "Project number"))
         self.isClicked()
+        self.setEmployeeSSNFormat()
+        self.setProjektNumberFormat()
+        self.setHoursFormat()
 
     def __init__(self, HauptMainWindow, Ui_MainWindow):
         self.HauptMainWindow = HauptMainWindow
@@ -177,9 +183,72 @@ class addWorks_on(object):
 
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+        self.connectButton.clicked.connect(self.addWorksOn)
 
+    def setEmployeeSSNFormat(self):
+        rDate = QRegularExpression("[1-9][0-9]*")
+        valida = QRegularExpressionValidator(rDate)
+        self.employeeSsn.setValidator(valida)
+        self.employeeSsn.setMaxLength(9)
 
+    def setProjektNumberFormat(self):
+        rDate = QRegularExpression("[1-9][0-9]*")
+        valida = QRegularExpressionValidator(rDate)
+        self.projectNumber.setValidator(valida)
+        self.projectNumber.setMaxLength(3)
 
+    def setHoursFormat(self):
+        rDate = QRegularExpression("([1-9])([0-9])[.]([0-9])")
+        valida = QRegularExpressionValidator(rDate)
+        self.hours.setValidator(valida)
+        self.hours.setMaxLength(4)
+
+    def addWorksOn(self):
+        employeeSsn = self.employeeSsn.text()
+        projectNumber = self.projectNumber.text()
+        hours = self.hours.text()
+        db = connectToDataBase()
+        cursor = db.cursor()
+        print("Connected1")  # to do later for break the funktion if error habens with the connection
+        sql = "INSERT INTO WORKS_ON VALUES(%s, %s, %s)"
+        values = (employeeSsn, projectNumber, hours)
+        try:
+            cursor.execute(sql, values)  # to do the sql command
+            db.commit()
+        except:
+            # print("error catched!", db.error())
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+                # "width:250%;\n"
+                # "min-height:350px;\n"
+                # "height: 100%;\n"
+            )
+            self.msg.show()
+            db.close()
+            return
+        # print("error catched!", db.error())
+        self.msg = QMessageBox()
+        self.msg.setIcon(QMessageBox.Icon.Information)
+        self.msg.setWindowTitle("Data Save")
+        self.msg.setText("Date saved successfully")
+        self.msg.setStyleSheet(
+            "color:white;\n"
+            "border-bottom:1px solid #717072;\n"
+            "font-size:20px;\n"
+            "button { width:580px; display: inline-block; }"
+            # "width:250%;\n"
+            # "min-height:350px;\n"
+            # "height: 100%;\n"
+        )
+        self.msg.show()
+        db.close()
 
 
 '''
