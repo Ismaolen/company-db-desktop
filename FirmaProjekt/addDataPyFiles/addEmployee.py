@@ -390,7 +390,24 @@ class addEmployee(object):
                 # "height: 100%;\n"
             )
             self.msg.show()
+            db.close()
             return
+
+        # print("error catched!", db.error())
+        self.msg = QMessageBox()
+        self.msg.setIcon(QMessageBox.Icon.Information)
+        self.msg.setWindowTitle("Data Save")
+        self.msg.setText("Date saved successfully")
+        self.msg.setStyleSheet(
+            "color:white;\n"
+            "border-bottom:1px solid #717072;\n"
+            "font-size:20px;\n"
+            "button { width:580px; display: inline-block; }"
+            # "width:250%;\n"
+            # "min-height:350px;\n"
+            # "height: 100%;\n"
+        )
+        self.msg.show()
         db.close()
 
     def setLineeditBirthdateFormat(self):

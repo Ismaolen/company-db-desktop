@@ -267,6 +267,7 @@ class addDepartment(object):
             self.msg.show()
             db.close()
             return
+
         # print("error catched!", db.error())
         self.msg = QMessageBox()
         self.msg.setIcon(QMessageBox.Icon.Information)
