@@ -98,6 +98,15 @@ INSERT INTO PROJECT VALUES('Newbenefits', 30, 'Stafford', 4);
 select *
 from EMPLOYEE;
 
+-- Übung Q2 : Liste aller Angestellten mit ihren Monatsgehältern (Jahresgehalt / 12)
+CREATE VIEW angestellte_monGehalt as
+SELECT FNAME as Vorname, LNAME as Nachname, concat(convert( (ROUND(SALARY/12 ,5)), char(7)), ' €')
+           as Monatliches_Gehalt from EMPLOYEE;
+
+select * from angestellte_monGehalt where Vorname = 'Ramesh' order by Monatliches_Gehalt desc ;
+
+select BDATE as Birthday, ADDRESS as Adress from EMPLOYEE where FNAME = 'Ramesh';
+
 /*
 ALTER TABLE EMPLOYEE ADD INDEX DNO_IDX (DNO);
 ALTER TABLE EMPLOYEE ADD CONSTRAINT DNO_FK FOREIGN KEY (DNO) REFERENCES DEPARTMENT(DNUMBER);
