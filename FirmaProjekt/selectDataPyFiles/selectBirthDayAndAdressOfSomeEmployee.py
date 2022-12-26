@@ -219,8 +219,6 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
         printRowsAndColumnsInTable(self.tableWidget, column, rows)
 
     def setEmployNameFormat(self):
-        # https://stackoverflow.com/questions/53611816/input-mask-and-validator-for-date-in-qlineedit
-        # rDate = QRegularExpression("([A-Z]|[a-z]|[ä]|[Ä]|[ü]|[Ü]|[ö]|[Ö])+")
         rDate = QRegularExpression("[A-Za-zäüöÄÜÖ]*")
         valida = QRegularExpressionValidator(rDate)
         self.lineEdit.setValidator(valida)
