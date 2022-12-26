@@ -175,12 +175,16 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
 
         SqlCommand = "select BDATE as Birthday, ADDRESS as Adress from EMPLOYEE where FNAME = '{0}';".format(
             self.lineEdit.text())
-        #print(SqlCommand)
+        print(SqlCommand)
         db = connectToDataBase()
         cursor = db.cursor()
+        cursorToCheckError = db.cursor()
         print("Connected")  # to do later for break the funktion if error habens with the connection
         try:
             cursor.execute(SqlCommand)  # to do the sql command
+            db.commit()
+            cursorToCheckError.execute(SqlCommand)
+            db.commit()
         except:
             #
             self.msg = QMessageBox()
@@ -197,8 +201,12 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
             self.lineEdit.clear()
             db.close()
             return
-        # to check if select data are empyte:
-        result = cursor.fetchone()
+
+        # to check if select data are empyte: to check if empyte we have to use second cursor. when we use
+        # cursor.fetchall() then well cursor be empyte wir könne cursor.fetch nur einmal nutzen dannach wird cursor
+        # leer deshalb benötigen wir in dem Fall ein zweiten cursor um zu sie zu überprüfen ob diese leer sind oder
+        # nicht.
+        result = cursorToCheckError.fetchone()
         if result is None:
             self.msg = QMessageBox()
             self.msg.setIcon(QMessageBox.Icon.Warning)
@@ -214,6 +222,7 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
             self.lineEdit.clear()
             db.close()
             return
+
         rows, column = getRowsAndColumns(cursor)  # to get columns and Rows of Table
         defineRowsAndColumnsNum(self.tableWidget, rows, column)  # to set rowsnum and columnsnum in tableWidget
         printRowsAndColumnsInTable(self.tableWidget, column, rows)
