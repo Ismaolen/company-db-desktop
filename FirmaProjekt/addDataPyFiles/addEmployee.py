@@ -3,7 +3,7 @@ from PyQt6.QtCore import QSize, QRegularExpression, Qt
 from PyQt6.QtGui import QFont, QRegularExpressionValidator
 from PyQt6.QtWidgets import QMessageBox, QErrorMessage, QSizePolicy, QWhatsThis, QWidget
 
-from UiMain.anotherFunction import returnToMain, connectToDataBase
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class addEmployee(object):

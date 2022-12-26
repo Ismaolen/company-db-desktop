@@ -1,10 +1,11 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
-from UiMain.anotherFunction import returnToMain
-from addDataPyFiles.addDepartment import addDepartment
-from addDataPyFiles.addDepartmentLocation import addDepartmentLocation
-from addDataPyFiles.addEmployee import addEmployee
-from addDataPyFiles.addProjekt import addProjekt
-from addDataPyFiles.addWorks_on import addWorks_on
+from FirmaProjekt.UiMain.anotherFunction import returnToMain
+from FirmaProjekt.addDataPyFiles.addDepartment import addDepartment
+from FirmaProjekt.addDataPyFiles.addDepartmentLocation import addDepartmentLocation
+from FirmaProjekt.addDataPyFiles.addEmployee import addEmployee
+from FirmaProjekt.addDataPyFiles.addProjekt import addProjekt
+from FirmaProjekt.addDataPyFiles.addWorks_on import addWorks_on
+from FirmaProjekt.images import filePath
 
 
 class addData(object):
@@ -17,8 +18,13 @@ class addData(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(MainWindow.sizePolicy().hasHeightForWidth())
         MainWindow.setSizePolicy(sizePolicy)
-        MainWindow.setStyleSheet("background-image: url(C:/Users/neuronalNetwork.png);\n"
-                                 "    background:rgba(0,0,0,0.8);\n"
+        # to get path of images
+        imageFilePath = filePath.getFilePath()
+        styleSheet = "background-image: url(" \
+                     "{0}" \
+                     ");\n".format(imageFilePath)
+        MainWindow.setStyleSheet(styleSheet +
+                                 "    background:rgba(0,0,0,0.5);\n"
                                  "border-radius:15px;\n"
                                  "QLineEdit\n"
                                  "{\n"
@@ -26,7 +32,8 @@ class addData(object):
                                  "    border:none;\n"
                                  "color:white;\n"
                                  "    border-bottom:1px solid #717072;\n"
-                                 "font-size:24px;url(:/images/images/neuronalNetwork.png)url(:/images/images/neuronalNetwork.png)\n"
+                                 "font-size:24px;url(:/home/ismail/Schreibtisch/manage_company/FirmaProjekt/images"
+                                 "/neuronalNetwork.png)\n "
                                  "}")
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")

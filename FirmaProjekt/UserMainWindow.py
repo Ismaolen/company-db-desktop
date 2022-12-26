@@ -7,6 +7,8 @@ from UiMain.MainSelectData import selectData
 from UiMain.addData import addData
 from UiMain.anotherFunction import returnToMain
 
+from images import filePath
+
 
 class Ui_MainWindow(object):
 
@@ -18,12 +20,17 @@ class Ui_MainWindow(object):
         font.setFamily("century gothic")
         font.setPointSize(1)
         MainWindow.setFont(font)
-        MainWindow.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
-                                 "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
-                                 # "background-repeat: no-repeat;"
-                                 "font-family: century gothic;\n"
-                                 "font-size:24px;\n"
-                                 "")
+        # to get path of images
+
+        imageFilePath = filePath.getFilePath()
+        styleSheet = "background-image: url(" \
+                     "{0}" \
+                     ");\n" \
+                     "font-family: century gothic;\n" \
+                     "font-size:24px;\n".format(imageFilePath)
+
+        MainWindow.setStyleSheet(styleSheet)
+
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -31,11 +38,12 @@ class Ui_MainWindow(object):
         self.frame = QtWidgets.QFrame(self.centralwidget)
         self.frame.setMinimumSize(QtCore.QSize(0, 0))
         self.frame.setToolTip("")
-        self.frame.setStyleSheet("background:rgba(0,0,0,0.8);\n"
-                                 "border-radius:15px;\n"
-                                 "\n"
-                                 "\n"
-                                 "")
+        self.frame.setStyleSheet(
+            "background:rgba(0,0,0,0.8);\n"
+            "border-radius:15px;\n"
+            "\n"
+            "\n"
+            "")
         self.frame.setFrameShape(QtWidgets.QFrame.Shape.StyledPanel)
         self.frame.setFrameShadow(QtWidgets.QFrame.Shadow.Raised)
         self.frame.setObjectName("frame")
@@ -239,7 +247,6 @@ class Ui_MainWindow(object):
         self.exitProgramm.setText(_translate("MainWindow", "Quit program"))
         self.isClicked()
 
-
     def isClicked(self):
         # we have to call this funktion in Class
         self.addData.clicked.connect(
@@ -249,8 +256,6 @@ class Ui_MainWindow(object):
         self.removeData.clicked.connect(
             lambda: returnToMain(self, MainRemoveData(HauptMainWindow, Ui_MainWindow()), HauptMainWindow))
         self.exitProgramm.clicked.connect(app.exit)  # to exit programm
-
-
 
 
 '''

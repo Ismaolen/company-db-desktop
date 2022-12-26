@@ -1,6 +1,6 @@
 from PyQt6 import QtCore, QtWidgets
 
-from UiMain.anotherFunction import returnToMain, printTableInTableWidget
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget
 
 
 class selectEmpAndMonthSalaries(object):

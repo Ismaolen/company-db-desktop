@@ -1,9 +1,10 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from UiMain.anotherFunction import returnToMain
-from removeDataPyFiles.removeAnotherData import removeAnotherData
-from removeDataPyFiles.removeDepartment import removeDepartment
-from removeDataPyFiles.removeEmployee import removeEmployee
+from FirmaProjekt.UiMain.anotherFunction import returnToMain
+from FirmaProjekt.images import filePath
+from FirmaProjekt.removeDataPyFiles.removeAnotherData import removeAnotherData
+from FirmaProjekt.removeDataPyFiles.removeDepartment import removeDepartment
+from FirmaProjekt.removeDataPyFiles.removeEmployee import removeEmployee
 
 
 class MainRemoveData(object):
@@ -15,11 +16,18 @@ class MainRemoveData(object):
         font.setFamily("century gothic")
         font.setPointSize(1)
         MainWindow.setFont(font)
-        MainWindow.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
-                                 "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
-                                 "font-family:century gothic;\n"
-                                 "font-size:24px;\n"
-                                 "")
+
+        # to get path of images
+        imageFilePath = filePath.getFilePath()
+        styleSheet = "background-image: url(" \
+                     "{0}" \
+                     ");\n" \
+                     "font-family: century gothic;\n" \
+                     "font-size:24px;\n".format(imageFilePath)
+
+        MainWindow.setStyleSheet(styleSheet)
+
+        MainWindow.setStyleSheet(styleSheet)
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -27,13 +35,20 @@ class MainRemoveData(object):
         self.frame = QtWidgets.QFrame(self.centralwidget)
         self.frame.setMinimumSize(QtCore.QSize(0, 0))
         self.frame.setToolTip("")
+
+        # to get path of images
+        imageFilePath = filePath.getFilePath()
+        styleSheet = "background-image: url(" \
+                     "{0}" \
+                     ");\n" \
+                     "background:rgba(0,0,0,0.8);\n" \
+                     "border-radius:15px;\n".format(imageFilePath)
+
+        MainWindow.setStyleSheet(styleSheet)
         self.frame.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
                                  "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
                                  "background:rgba(0,0,0,0.8);\n"
-                                 "border-radius:15px;\n"
-                                 "\n"
-                                 "\n"
-                                 "")
+                                 "border-radius:15px;\n")
         self.frame.setFrameShape(QtWidgets.QFrame.Shape.StyledPanel)
         self.frame.setFrameShadow(QtWidgets.QFrame.Shadow.Raised)
         self.frame.setObjectName("frame")

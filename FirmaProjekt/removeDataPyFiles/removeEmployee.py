@@ -8,7 +8,7 @@
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from UiMain.anotherFunction import returnToMain, printTableInTableWidget
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget
 
 
 class removeEmployee(object):

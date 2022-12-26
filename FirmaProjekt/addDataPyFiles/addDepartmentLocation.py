@@ -3,7 +3,7 @@ from PyQt6.QtCore import QRegularExpression
 from PyQt6.QtGui import QRegularExpressionValidator
 from PyQt6.QtWidgets import QMessageBox
 
-from UiMain.anotherFunction import returnToMain, connectToDataBase
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class addDepartmentLocation(object):

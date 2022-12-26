@@ -1,11 +1,12 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from UiMain.anotherFunction import returnToMain, printTableInTableWidget
-from selectDataPyFiles.selectBirthDayAndAdressOfSomeEmployee import selectBirthDayAndAdressOfSomeEmployee
-from selectDataPyFiles.selectEmpAndMonthSalaries import selectEmpAndMonthSalaries
-from selectDataPyFiles.selectNameAllEmpInLoc import selectNameAllEmpInLoc
-from selectDataPyFiles.selectSalaries import selectSalaries
-from selectDataPyFiles.selectWithSqlCommand import selectWithSqlCommand
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget
+from FirmaProjekt.images import filePath
+from FirmaProjekt.selectDataPyFiles.selectBirthDayAndAdressOfSomeEmployee import selectBirthDayAndAdressOfSomeEmployee
+from FirmaProjekt.selectDataPyFiles.selectEmpAndMonthSalaries import selectEmpAndMonthSalaries
+from FirmaProjekt.selectDataPyFiles.selectNameAllEmpInLoc import selectNameAllEmpInLoc
+from FirmaProjekt.selectDataPyFiles.selectSalaries import selectSalaries
+from FirmaProjekt.selectDataPyFiles.selectWithSqlCommand import selectWithSqlCommand
 
 
 class selectData(object):
@@ -17,11 +18,18 @@ class selectData(object):
         font.setFamily("century gothic")
         font.setPointSize(1)
         MainWindow.setFont(font)
-        MainWindow.setStyleSheet("background-image: url(/home/ismail/Schreibtisch/semester/datenbanken/projekt"
-                                 "/manage_company/FirmaProjekt/images/neuronalNetwork.png);\n "
+        # to get path of images
+
+
+        imageFilePath = filePath.getFilePath()
+        styleSheet = "background-image: url(" \
+                     "{0}" \
+                     ");\n".format(imageFilePath)
+        MainWindow.setStyleSheet(styleSheet +
                                  "font-family:century gothic;\n"
                                  "font-size:24px;\n"
                                  "")
+
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -29,8 +37,8 @@ class selectData(object):
         self.frame = QtWidgets.QFrame(self.centralwidget)
         self.frame.setMinimumSize(QtCore.QSize(0, 0))
         self.frame.setToolTip("")
-        self.frame.setStyleSheet("background-image: url(:/images/images/neuronalNetwork.png);\n"
-                                 "background:rgba(0,0,0,0.8);\n"
+        self.frame.setStyleSheet(
+            "background:rgba(0,0,0,0.8);\n"
                                  "border-radius:15px;\n"
                                  "\n"
                                  "\n"
@@ -53,6 +61,7 @@ class selectData(object):
                                  "\n"
                                  "")
         self.label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.verticalLayout_2.setAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
         self.label.setObjectName("label")
         self.verticalLayout_2.addWidget(self.label)
         self.salaries = QtWidgets.QPushButton(self.frame)
