@@ -224,7 +224,7 @@ class removeEmployee(object):
             return
 
         try:
-            cursorToCheckError.execute(sqlToSeeIfNameExist)
+            cursorToCheckError.execute(SqlCommand)
             db.commit()
         except:
             #
@@ -242,11 +242,21 @@ class removeEmployee(object):
             self.employeeName.clear()
             db.close()
             return
+        self.msg = QMessageBox()
+        self.msg.setIcon(QMessageBox.Icon.Information)
+        self.msg.setWindowTitle("DataBase")
+        self.msg.setText("The employee named: {0} would be successfully deleted.".format(self.employeeName.text()))
+        self.msg.setStyleSheet(
+            "color:white;\n"
+            "border-bottom:1px solid #717072;\n"
+            "font-size:20px;\n"
+            "button { width:580px; display: inline-block; }"
+        )
+        self.msg.show()
+        self.employeeName.clear()
+        db.close()
+        return
 
-        # to check if select data are empyte: to check if empyte we have to use second cursor. when we use
-        # cursor.fetchall() then well cursor be empyte wir könne cursor.fetch nur einmal nutzen dannach wird cursor
-        # leer deshalb benötigen wir in dem Fall ein zweiten cursor um zu sie zu überprüfen ob diese leer sind oder
-        # nicht.
 
     def setEmployeeNameFormat(self):
         rDate = QRegularExpression("[A-Za-zäüöÄÜÖ]*")
