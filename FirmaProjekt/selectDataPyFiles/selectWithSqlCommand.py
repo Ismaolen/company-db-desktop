@@ -7,8 +7,10 @@
 
 
 from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtWidgets import QMessageBox
 
-from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget, setTableStayle, \
+    connectToDataBase, getRowsAndColumns, defineRowsAndColumnsNum, printRowsAndColumnsInTable
 
 
 class selectWithSqlCommand(object):
@@ -16,15 +18,15 @@ class selectWithSqlCommand(object):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(905, 517)
         MainWindow.setStyleSheet("background:rgba(0,0,0,0.8);\n"
-"border-radius:15px;\n"
-"QLineEdit\n"
-"{\n"
-"    background:transparent;\n"
-"    border:none;\n"
-"color:white;\n"
-"    border-bottom:1px solid #717072;\n"
-"font-size:24px;\n"
-"}")
+                                 "border-radius:15px;\n"
+                                 "QLineEdit\n"
+                                 "{\n"
+                                 "    background:transparent;\n"
+                                 "    border:none;\n"
+                                 "color:white;\n"
+                                 "    border-bottom:1px solid #717072;\n"
+                                 "font-size:24px;\n"
+                                 "}")
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -34,18 +36,18 @@ class selectWithSqlCommand(object):
         self.gridLayout.setObjectName("gridLayout")
         self.tableWidget = QtWidgets.QTableWidget(self.centralwidget)
         self.tableWidget.setStyleSheet("color:rgb(0, 0, 0);\n"
-"background-color: rgb(255, 255, 255);\n"
-"font:  35pt \\\"Cantarell\\\";\n"
-"\n"
-"")
+                                       "background-color: rgb(255, 255, 255);\n"
+                                       "font:  35pt \\\"Cantarell\\\";\n"
+                                       "\n"
+                                       "")
         self.tableWidget.setObjectName("tableWidget")
         self.tableWidget.setColumnCount(0)
         self.tableWidget.setRowCount(0)
         self.gridLayout.addWidget(self.tableWidget, 4, 0, 1, 1)
         self.label_5 = QtWidgets.QLabel(self.centralwidget)
         self.label_5.setStyleSheet("font: 800 20pt \"Cantarell\";\n"
-"color:#ffffff;\n"
-"background:transparent;")
+                                   "color:#ffffff;\n"
+                                   "background:transparent;")
         self.label_5.setObjectName("label_5")
         self.gridLayout.addWidget(self.label_5, 2, 0, 1, 1, QtCore.Qt.AlignmentFlag.AlignHCenter)
         self.horizontalLayout = QtWidgets.QHBoxLayout()
@@ -59,23 +61,23 @@ class selectWithSqlCommand(object):
         self.cancelButton.setMinimumSize(QtCore.QSize(250, 40))
         self.cancelButton.setMaximumSize(QtCore.QSize(16777215, 80))
         self.cancelButton.setStyleSheet("QPushButton\n"
-"{\n"
-"    background:red;\n"
-"    border-radius: 60px;\n"
-"}\n"
-"QPushButton\n"
-"{\n"
-"color:white;\n"
-"border-radius:15px;\n"
-"font: 800 14pt\n"
-"}\n"
-"QPushButton:hover\n"
-"{\n"
-"color:#333;\n"
-"border-radius:15px;\n"
-"background: #49ebff;\n"
-"}\n"
-"")
+                                        "{\n"
+                                        "    background:red;\n"
+                                        "    border-radius: 60px;\n"
+                                        "}\n"
+                                        "QPushButton\n"
+                                        "{\n"
+                                        "color:white;\n"
+                                        "border-radius:15px;\n"
+                                        "font: 800 14pt\n"
+                                        "}\n"
+                                        "QPushButton:hover\n"
+                                        "{\n"
+                                        "color:#333;\n"
+                                        "border-radius:15px;\n"
+                                        "background: #49ebff;\n"
+                                        "}\n"
+                                        "")
         self.cancelButton.setObjectName("cancelButton")
         self.horizontalLayout.addWidget(self.cancelButton, 0, QtCore.Qt.AlignmentFlag.AlignTop)
         self.showSalaries = QtWidgets.QPushButton(self.centralwidget)
@@ -87,28 +89,29 @@ class selectWithSqlCommand(object):
         self.showSalaries.setMinimumSize(QtCore.QSize(250, 40))
         self.showSalaries.setMaximumSize(QtCore.QSize(250, 80))
         self.showSalaries.setStyleSheet("QPushButton\n"
-"{\n"
-"    background:#5e61ff;\n"
-"    border-radius: 50px;\n"
-"}\n"
-"QPushButton\n"
-"{\n"
-"color:white;\n"
-"border-radius:15px;\n"
-"font: 800 14pt\n"
-"}\n"
-"QPushButton:hover\n"
-"{\n"
-"color:#333;\n"
-"border-radius:15px;\n"
-"background: #49ebff;\n"
-"}\n"
-"")
+                                        "{\n"
+                                        "    background:#5e61ff;\n"
+                                        "    border-radius: 50px;\n"
+                                        "}\n"
+                                        "QPushButton\n"
+                                        "{\n"
+                                        "color:white;\n"
+                                        "border-radius:15px;\n"
+                                        "font: 800 14pt\n"
+                                        "}\n"
+                                        "QPushButton:hover\n"
+                                        "{\n"
+                                        "color:#333;\n"
+                                        "border-radius:15px;\n"
+                                        "background: #49ebff;\n"
+                                        "}\n"
+                                        "")
         self.showSalaries.setObjectName("showSalaries")
         self.horizontalLayout.addWidget(self.showSalaries)
         self.gridLayout.addLayout(self.horizontalLayout, 5, 0, 1, 1)
         self.selectCommand = QtWidgets.QLineEdit(self.centralwidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding, QtWidgets.QSizePolicy.Policy.MinimumExpanding)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+                                           QtWidgets.QSizePolicy.Policy.MinimumExpanding)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.selectCommand.sizePolicy().hasHeightForWidth())
@@ -116,15 +119,16 @@ class selectWithSqlCommand(object):
         self.selectCommand.setMinimumSize(QtCore.QSize(850, 40))
         self.selectCommand.setMaximumSize(QtCore.QSize(16777215, 65))
         self.selectCommand.setStyleSheet("QLineEdit\n"
-"{\n"
-"    background:transparent;\n"
-"    border:none;\n"
-"color:white;\n"
-"    border-bottom:1px solid #717072;\n"
-"font-size:24px;\n"
-"}")
+                                         "{\n"
+                                         "    background:transparent;\n"
+                                         "    border:none;\n"
+                                         "color:white;\n"
+                                         "    border-bottom:1px solid #717072;\n"
+                                         "font-size:24px;\n"
+                                         "}")
         self.selectCommand.setObjectName("selectCommand")
-        self.gridLayout.addWidget(self.selectCommand, 3, 0, 1, 1, QtCore.Qt.AlignmentFlag.AlignHCenter|QtCore.Qt.AlignmentFlag.AlignVCenter)
+        self.gridLayout.addWidget(self.selectCommand, 3, 0, 1, 1,
+                                  QtCore.Qt.AlignmentFlag.AlignHCenter | QtCore.Qt.AlignmentFlag.AlignVCenter)
         self.verticalLayout.addLayout(self.gridLayout)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(MainWindow)
@@ -149,10 +153,90 @@ class selectWithSqlCommand(object):
         self.isClicked()
 
     def __init__(self, HauptMainWindow, Ui_MainWindow):
-            self.HauptMainWindow = HauptMainWindow
-            self.Ui_MainWindow = Ui_MainWindow
+        self.HauptMainWindow = HauptMainWindow
+        self.Ui_MainWindow = Ui_MainWindow
 
     def isClicked(self):
-            self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
-            # we use lambda to pass parameter to the function
-            self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
+        self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
+        # we use lambda to pass parameter to the function
+        self.showSalaries.clicked.connect(self.showDataWithSqlCommand)
+
+    def showDataWithSqlCommand(self):
+        setTableStayle(self.tableWidget)
+        # check if input are empty
+        if self.selectCommand.text() == '':
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText("No input has been actuated.")
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.selectCommand.clear()
+            # self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
+            return
+
+        SqlCommand = self.selectCommand.text()
+        print(SqlCommand)
+        db = connectToDataBase()
+        cursor = db.cursor()
+        cursorToCheckError = db.cursor()
+        print("Connected")  # to do later for break the funktion if error habens with the connection
+        try:
+            cursor.execute(SqlCommand)  # to do the sql command
+            db.commit()
+            cursorToCheckError.execute(SqlCommand)
+            db.commit()
+        except:
+            #
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            # self.selectCommand.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
+            db.close()
+            return
+
+        # to check if select data are empyte: to check if empyte we have to use second cursor. when we use
+        # cursor.fetchall() then well cursor be empyte wir könne cursor.fetch nur einmal nutzen dannach wird cursor
+        # leer deshalb benötigen wir in dem Fall ein zweiten cursor um zu sie zu überprüfen ob diese leer sind oder
+        # nicht.
+        result = cursorToCheckError.fetchone()
+        if result is None:
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Warning)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText("The sql request is not wrong. The requested data does not exist in the database.")
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.selectCommand.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
+            db.close()
+            return
+
+        rows, column = getRowsAndColumns(cursor)  # to get columns and Rows of Table
+        defineRowsAndColumnsNum(self.tableWidget, rows, column)  # to set rowsnum and columnsnum in tableWidget
+        printRowsAndColumnsInTable(self.tableWidget, column, rows)

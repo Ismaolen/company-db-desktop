@@ -123,4 +123,4 @@ class selectSalaries(object):
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
         # we use lambda to pass parameter to the function
-        self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
+        self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget, "SELECT distinct concat(convert( SALARY, char(10)), ' €') as SALARY from EMPLOYEE;"))

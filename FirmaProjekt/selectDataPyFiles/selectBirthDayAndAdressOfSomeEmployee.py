@@ -171,6 +171,9 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
             )
             self.msg.show()
             self.lineEdit.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
             return
 
         SqlCommand = "select BDATE as Birthday, ADDRESS as Adress from EMPLOYEE where FNAME = '{0}';".format(
@@ -199,6 +202,9 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
             )
             self.msg.show()
             self.lineEdit.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
             db.close()
             return
 
@@ -220,6 +226,9 @@ class selectBirthDayAndAdressOfSomeEmployee(object):
             )
             self.msg.show()
             self.lineEdit.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
             db.close()
             return
 

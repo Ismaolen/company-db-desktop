@@ -7,8 +7,12 @@
 
 
 from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtCore import QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
+from PyQt6.QtWidgets import QMessageBox
 
-from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, printTableInTableWidget, setTableStayle, \
+        connectToDataBase, getRowsAndColumns, defineRowsAndColumnsNum, printRowsAndColumnsInTable
 
 
 class selectNameAllEmpInLoc(object):
@@ -144,9 +148,10 @@ class selectNameAllEmpInLoc(object):
         self.label_5.setText(_translate("MainWindow", "List of all employees in a given location"))
         self.cancelButton.setText(_translate("MainWindow", "cancel"))
         self.showEmployee.setText(_translate("MainWindow", "Show empoloyees"))
-        self.lineEdit.setPlaceholderText(_translate("MainWindow", "Add location name"))
+        self.lineEdit.setPlaceholderText(_translate("MainWindow", "Add city name"))
 
         self.isClicked()
+        self.setStadtNameFormat()
 
     def __init__(self, HauptMainWindow, Ui_MainWindow):
             self.HauptMainWindow = HauptMainWindow
@@ -155,4 +160,91 @@ class selectNameAllEmpInLoc(object):
     def isClicked(self):
             self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
             # we use lambda to pass parameter to the function
-            self.showEmployee.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
+            self.showEmployee.clicked.connect(self.ShowEmployeeASpecificLocation)
+
+    def ShowEmployeeASpecificLocation(self):
+        setTableStayle(self.tableWidget)
+        # check if input are empty
+        if self.lineEdit.text() == '':
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText("No input has been actuated.")
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.lineEdit.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
+            return
+
+        SqlCommand = "select FNAME, LNAME, ADDRESS from EMPLOYEE where ADDRESS like '%{0}%';".format(
+            self.lineEdit.text())
+        print(SqlCommand)
+        db = connectToDataBase()
+        cursor = db.cursor()
+        cursorToCheckError = db.cursor()
+        print("Connected")  # to do later for break the funktion if error habens with the connection
+        try:
+            cursor.execute(SqlCommand)  # to do the sql command
+            db.commit()
+            cursorToCheckError.execute(SqlCommand)
+            db.commit()
+        except:
+            #
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.lineEdit.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
+            db.close()
+            return
+
+        # to check if select data are empyte: to check if empyte we have to use second cursor. when we use
+        # cursor.fetchall() then well cursor be empyte wir könne cursor.fetch nur einmal nutzen dannach wird cursor
+        # leer deshalb benötigen wir in dem Fall ein zweiten cursor um zu sie zu überprüfen ob diese leer sind oder
+        # nicht.
+        result = cursorToCheckError.fetchone()
+        if result is None:
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Warning)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText("The entered city name : '{0}' does not exist in the database.".format(self.lineEdit.text()))
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.lineEdit.clear()
+            self.tableWidget.clear()
+            self.tableWidget.setRowCount(0)
+            self.tableWidget.setColumnCount(0)
+            db.close()
+            return
+
+        rows, column = getRowsAndColumns(cursor)  # to get columns and Rows of Table
+        defineRowsAndColumnsNum(self.tableWidget, rows, column)  # to set rowsnum and columnsnum in tableWidget
+        printRowsAndColumnsInTable(self.tableWidget, column, rows)
+
+    def setStadtNameFormat(self):
+        rDate = QRegularExpression("[A-Za-zäüöÄÜÖ]*")
+        valida = QRegularExpressionValidator(rDate)
+        self.lineEdit.setValidator(valida)
+        self.lineEdit.setMaxLength(20)

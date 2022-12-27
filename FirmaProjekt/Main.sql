@@ -96,16 +96,30 @@ INSERT INTO PROJECT VALUES('Reorganization', 20, 'Houston', 1);
 INSERT INTO PROJECT VALUES('Newbenefits', 30, 'Stafford', 4);
 
 select *
-from EMPLOYEE;
+from EMPLOYEE where FNAME = 'fse';
+select count(*)
+from EMPLOYEE where FNAME = 'se';
+-- Übung Q1 Alle (Jahres)Gehälter ohne Duplikate
+SELECT distinct concat(convert( SALARY, char(10)), ' €') as SALARY from EMPLOYEE;
 
 -- Übung Q2 : Liste aller Angestellten mit ihren Monatsgehältern (Jahresgehalt / 12)
 CREATE VIEW angestellte_monGehalt as
 SELECT FNAME as Vorname, LNAME as Nachname, concat(convert( (ROUND(SALARY/12 ,5)), char(7)), ' €')
            as Monatliches_Gehalt from EMPLOYEE;
 
-select * from angestellte_monGehalt where Vorname = 'Ramesh' order by Monatliches_Gehalt desc ;
+select * from angestellte_monGehalt where Vorname = 'Ramesh' order by Monatliches_Gehalt desc;
 
 select BDATE as Birthday, ADDRESS as Adress from EMPLOYEE where FNAME = 'Ramesh';
+
+-- Übung Q6: Namen alle Angestellten, die in Houston wohnen
+select FNAME, LNAME, ADDRESS from EMPLOYEE where ADDRESS like '%Houston%';
+
+DELETE STRICT FROM EMPLOYEE WHERE FNAME = 'Ramesh';
+DELETE IGNORE FROM EMPLOYEE WHERE FNAME = 'Ramesh';
+DELETE FROM EMPLOYEE
+WHERE EXISTS (
+  SELECT 1 FROM EMPLOYEE WHERE FNAME = 'Ahmad'
+);
 
 /*
 ALTER TABLE EMPLOYEE ADD INDEX DNO_IDX (DNO);
