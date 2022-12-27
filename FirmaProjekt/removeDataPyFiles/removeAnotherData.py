@@ -7,8 +7,9 @@
 
 
 from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtWidgets import QMessageBox
 
-from FirmaProjekt.UiMain.anotherFunction import returnToMain
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class removeAnotherData(object):
@@ -148,9 +149,66 @@ class removeAnotherData(object):
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
         # we use lambda to pass parameter to the function
-        # self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
+        self.removeEmployee.clicked.connect(self.ShowDataASpecificEmployee)
 
-    # def ShowDataASpecificEmployee(self):
-        # employeeName = self.lineEdit.text().__str__()
+    #def ShowDataASpecificEmployee(self):
+        #employeeName = self.lineEdit.text().__str__()
         #SqlCommand = "select * from angestellte_monGehalt where name = %employeeName% order by Monatliches_Gehalt desc ;"  # in work to add Employee Name
         #"select * from angestellte_monGehalt order by Monatliches_Gehalt desc ;"
+
+    def ShowDataASpecificEmployee(self):
+        # check if input are empty
+        if self.employeeName.text() == '':
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText("No input has been actuated.")
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            return
+
+        SqlCommand = self.employeeName.text()
+        print(SqlCommand)
+        db = connectToDataBase()
+        cursor = db.cursor()
+        cursorToCheckError = db.cursor()
+        print("Connected")
+        try:
+            cursor.execute(SqlCommand)  # to do the sql command
+            db.commit()
+            cursorToCheckError.execute(SqlCommand)
+            db.commit()
+        except:
+            #
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            db.close()
+            return
+        # if data deleted successfully
+        self.msg = QMessageBox()
+        self.msg.setIcon(QMessageBox.Icon.Information)
+        self.msg.setWindowTitle("DataBase")
+        self.msg.setText("Data was successfully deleted.")
+        self.msg.setStyleSheet(
+            "color:white;\n"
+            "border-bottom:1px solid #717072;\n"
+            "font-size:20px;\n"
+            "button { width:580px; display: inline-block; }"
+        )
+        self.msg.show()
+        db.close()
+        return

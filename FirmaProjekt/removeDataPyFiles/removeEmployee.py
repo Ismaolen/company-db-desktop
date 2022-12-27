@@ -178,7 +178,6 @@ class removeEmployee(object):
         sqlToSeeIfNameExist = "select count(*) from EMPLOYEE where FNAME = '{0}';".format(self.employeeName.text())
         print(SqlCommand)
         db = connectToDataBase()
-        cursor = db.cursor()
 
         cursorToCheckError = db.cursor()
         print("Connected")  # to do later for break the funktion if error habens with the connection

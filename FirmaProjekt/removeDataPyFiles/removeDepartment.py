@@ -7,8 +7,11 @@
 
 
 from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtCore import QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
+from PyQt6.QtWidgets import QMessageBox
 
-from FirmaProjekt.UiMain.anotherFunction import returnToMain
+from FirmaProjekt.UiMain.anotherFunction import returnToMain, connectToDataBase
 
 
 class removeDepartment(object):
@@ -142,6 +145,7 @@ class removeDepartment(object):
         self.removeDepartment.setText(_translate("MainWindow", "Remove department"))
 
         self.isClicked()
+        self.setDepartmentNameFormat()
 
     def __init__(self, HauptMainWindow, Ui_MainWindow):
         self.HauptMainWindow = HauptMainWindow
@@ -150,9 +154,111 @@ class removeDepartment(object):
     def isClicked(self):
         self.cancelButton.clicked.connect(lambda: returnToMain(self, self.Ui_MainWindow, self.HauptMainWindow))
         # we use lambda to pass parameter to the function
-        # self.showSalaries.clicked.connect(lambda: printTableInTableWidget(self.tableWidget))
+        self.removeDepartment.clicked.connect(self.removeDepartmentFromDataBase)
 
-    def ShowDataASpecificEmployee(self):
-        employeeName = self.lineEdit.text().__str__()
-        # SqlCommand = "select * from angestellte_monGehalt where name = %employeeName% order by Monatliches_Gehalt desc ;"  # in work to add Employee Name
-        # "select * from angestellte_monGehalt order by Monatliches_Gehalt desc ;"
+    def removeDepartmentFromDataBase(self):
+        # check if input are empty
+        if self.departmentName.text() == '':
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText("No input has been actuated.")
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.departmentName.clear()
+            return
+
+        SqlCommand = "DELETE FROM DEPARTMENT WHERE DNAME = '{0}';".format(
+            self.departmentName.text())
+        sqlToSeeIfNameExist = "select count(*) from DEPARTMENT where DNAME = '{0}';".format(self.departmentName.text())
+        print(SqlCommand)
+        db = connectToDataBase()
+
+        cursorToCheckError = db.cursor()
+        print("Connected")  # to do later for break the funktion if error habens with the connection
+        try:
+            cursorToCheckError.execute(sqlToSeeIfNameExist)
+            db.commit()
+        except:
+            #
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.departmentName.clear()
+            db.close()
+            return
+
+        result = cursorToCheckError.fetchone()
+        print(result)
+
+        if result == (0,):
+            self.msg = QMessageBox()
+            print(result)
+            self.msg.setIcon(QMessageBox.Icon.Warning)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(
+                "The entered Department name : '{0}' does not exist in the database.".format(self.departmentName.text()))
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.departmentName.clear()
+            db.close()
+            return
+
+        try:
+            cursorToCheckError.execute(SqlCommand)
+            db.commit()
+        except:
+            #
+            self.msg = QMessageBox()
+            self.msg.setIcon(QMessageBox.Icon.Critical)
+            self.msg.setWindowTitle("DataBase Error")
+            self.msg.setText(db.error())
+            self.msg.setStyleSheet(
+                "color:white;\n"
+                "border-bottom:1px solid #717072;\n"
+                "font-size:20px;\n"
+                "button { width:580px; display: inline-block; }"
+            )
+            self.msg.show()
+            self.departmentName.clear()
+            db.close()
+            return
+        self.msg = QMessageBox()
+        self.msg.setIcon(QMessageBox.Icon.Information)
+        self.msg.setWindowTitle("DataBase")
+        self.msg.setText("The department named: {0} would be successfully deleted.".format(self.departmentName.text()))
+        self.msg.setStyleSheet(
+            "color:white;\n"
+            "border-bottom:1px solid #717072;\n"
+            "font-size:20px;\n"
+            "button { width:580px; display: inline-block; }"
+        )
+        self.msg.show()
+        self.departmentName.clear()
+        db.close()
+        return
+
+    def setDepartmentNameFormat(self):
+        rDate = QRegularExpression("[A-Za-zäüöÄÜÖ]*")
+        valida = QRegularExpressionValidator(rDate)
+        self.departmentName.setValidator(valida)
+        self.departmentName.setMaxLength(20)
+
