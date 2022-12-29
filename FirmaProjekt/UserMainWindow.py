@@ -12,6 +12,7 @@ from images import filePath
 
 class Ui_MainWindow(object):
 
+
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(1154, 675)

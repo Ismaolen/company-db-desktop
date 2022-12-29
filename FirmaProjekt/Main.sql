@@ -114,7 +114,7 @@ select BDATE as Birthday, ADDRESS as Adress from EMPLOYEE where FNAME = 'Ramesh'
 -- Übung Q6: Namen alle Angestellten, die in Houston wohnen
 select FNAME, LNAME, ADDRESS from EMPLOYEE where ADDRESS like '%Houston%';
 
-DELETE STRICT FROM EMPLOYEE WHERE FNAME = 'Ramesh';
+
 DELETE IGNORE FROM EMPLOYEE WHERE FNAME = 'Ramesh';
 DELETE FROM EMPLOYEE
 WHERE EXISTS (

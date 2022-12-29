@@ -1,92 +1,61 @@
-# Manage_Company
+# Manage Company
+
+Manage Company is a PyQt6 desktop application for working with a company database. It connects to MariaDB through `MySQLdb` and provides forms for entering records, running queries, and removing entries.
+
+## What it does
+
+- Add employees, departments, department locations, projects, and employee assignments to projects.
+- Search for employees by location, look up an employee's birth date and address, and run salary or custom SQL queries. Results appear in tables.
+- Remove employees by first name or departments by name.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| [![Main menu with add, search, and remove options](docs/screenshots/01-main-menu.png)](docs/screenshots/01-main-menu.png)<br>**Main menu** | [![Data entry menu with five record types](docs/screenshots/05-add-records.png)](docs/screenshots/05-add-records.png)<br>**Data entry menu** |
+| [![Employee entry form](docs/screenshots/02-add-employee.png)](docs/screenshots/02-add-employee.png)<br>**Add an employee** | [![Form for assigning an employee and hours to a project](docs/screenshots/06-project-assignment.png)](docs/screenshots/06-project-assignment.png)<br>**Assign an employee to a project** |
+| [![Location search results for five fictional employees](docs/screenshots/03-employee-search.png)](docs/screenshots/03-employee-search.png)<br>**Find employees by location** | [![Birth date and address for a fictional employee](docs/screenshots/07-employee-details.png)](docs/screenshots/07-employee-details.png)<br>**Look up a birth date and address** |
+| [![Salary list with three sample amounts](docs/screenshots/10-salaries.png)](docs/screenshots/10-salaries.png)<br>**List salaries** | [![SQL query returning three fictional department names](docs/screenshots/08-custom-sql.png)](docs/screenshots/08-custom-sql.png)<br>**Run a custom SQL query** |
+| [![Employee removal form](docs/screenshots/04-remove-employee.png)](docs/screenshots/04-remove-employee.png)<br>**Remove an employee** | [![Department removal form](docs/screenshots/09-remove-department.png)](docs/screenshots/09-remove-department.png)<br>**Remove a department** |
+
+The screenshots use fictional records.
 
 
 
-## Getting started
+## Run on Ubuntu
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Install and start a local MariaDB server. Make `PyQt6` and `mysqlclient` available to the Python 3.10 interpreter you use to launch the GUI.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
+```bash
+sudo apt install mariadb-server
+python3.10 -c 'import PyQt6.QtWidgets, MySQLdb'
 ```
-cd existing_repo
-git remote add origin https://gitlab.rz.htw-berlin.de/s0580078/manage_company.git
-git branch -M main
-git push -uf origin main
+
+Create a fresh database named `firma` and a local database user. Grant that user `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on `firma.*`. Match the local username and password to `DBUSER` and `DBPASS` in `connectToDataBase()` in `FirmaProjekt/UiMain/anotherFunction.py`.
+
+From the repository root, import the schema and sample records, then launch the GUI. The import stops before the SQL exercises that delete employee records.
+
+```bash
+awk '/^DELETE IGNORE FROM EMPLOYEE / {exit} {print}' FirmaProjekt/Main.sql |
+  sudo mariadb --default-character-set=utf8mb4 firma
+PYTHONPATH="$PWD" python3.10 -B FirmaProjekt/UserMainWindow.py
 ```
 
-## Integrate with your tools
+The import starts by dropping the project tables. Use it only on a disposable database. The monthly salary query encountered a euro-sign decoding error in the tested WSL setup.
 
-- [ ] [Set up project integrations](https://gitlab.rz.htw-berlin.de/s0580078/manage_company/-/settings/integrations)
+## Source layout
 
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```text
+FirmaProjekt/
+├── UserMainWindow.py   # GUI entry point
+├── Main.sql            # Tables, sample records, and monthly salary view
+├── UiMain/             # Add, query, and remove menus and database helpers
+├── UiFiles/            # Main-window Qt Designer files
+├── addDataPyFiles/     # Forms for inserting records
+├── addDataUiFiles/     # Qt Designer forms for data entry
+├── selectDataPyFiles/  # Query screens
+├── selectDataUiFiles/  # Qt Designer forms for queries
+├── removeDataPyFiles/  # Record removal screens
+├── removeDataUiFiles/  # Qt Designer forms for record removal
+└── images/             # GUI background and image path helper
+```
